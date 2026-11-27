@@ -52,3 +52,14 @@ def update_task(task_id: int, data: TaskUpdate):
     task.update(data.model_dump(exclude_unset=True))
 
     return task
+
+
+def delete_task(task_id: int):
+    task = next((task for task in fake_task_list if task["id"] == task_id), None)
+
+    if task is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail=f"Task {task_id} not found"
+        )
+
+    fake_task_list.remove(task)
