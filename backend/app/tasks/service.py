@@ -1,6 +1,10 @@
 from itertools import count
 
-fake_task_list = [
+from fastapi import HTTPException, status
+
+from .schemas import TaskCreate, TaskRead, TaskUpdate
+
+fake_task_list: list[TaskRead] = [
     {
         "id": 1,
         "title": "Read the FastAPI tutorial",
@@ -31,7 +35,20 @@ def list_tasks():
     return sorted(fake_task_list, key=lambda task: task["id"], reverse=True)
 
 
-def create_task(data):
+def create_task(data: TaskCreate):
     task = {"id": next(task_ids), "done": False, **data.model_dump()}
     fake_task_list.append(task)
+    return task
+
+
+def update_task(task_id: int, data: TaskUpdate):
+    task = next((task for task in fake_task_list if task["id"] == task_id), None)
+
+    if task is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Task not found"
+        )
+
+    task.update(data.model_dump(exclude_unset=True))
+
     return task
