@@ -32,6 +32,6 @@ def list_tasks():
 
 
 def create_task(data):
-    task = {"id": next(task_ids), "done": False, **data}
+    task = {"id": next(task_ids), "done": False, **data.model_dump()}
     fake_task_list.append(task)
     return task
