@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 
 import { IconButton } from '@/components/IconButton'
+import Button from '@/components/ui/Button'
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -84,6 +85,16 @@ export default function Styleguide() {
             variant="primary"
             icon={<PlusIcon size={22} strokeWidth={2.5} />}
           />
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Buttons</h2>
+        <div className="styleguide__row">
+          <Button>Add task</Button>
+          <Button isLoading>Add task</Button>
+          <Button disabled>Disabled</Button>
+          <Button variant='quiet'>Quiet</Button>
         </div>
       </section>
     </main>

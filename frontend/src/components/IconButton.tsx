@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react'
+import styles from "@/styles/components/Icon-button.module.scss"
 
 type IconButtonProps = Omit<ComponentProps<'button'>, 'children' | 'aria-label'> & {
   label: string
@@ -14,7 +15,7 @@ export function IconButton({
   className,
   ...props
 }: IconButtonProps) {
-  const classes = ['icon-button', `icon-button--${variant}`, className].filter(Boolean).join(' ')
+  const classes = [styles['icon-button'], styles[`icon-button--${variant}`], className].filter(Boolean).join(' ')
 
   return (
     <button type={type} aria-label={label} className={classes} {...props}>
