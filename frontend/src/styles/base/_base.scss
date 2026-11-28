@@ -1,0 +1,42 @@
+@use '../abstracts' as *;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-16;
+  line-height: $line-height-normal;
+  color: $color-text;
+  background-color: $color-background;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: $line-height-tight;
+}
+
+code,
+kbd,
+pre {
+  font-family: $font-family-mono;
+}
+
+a {
+  color: $color-accent;
+
+  &:hover {
+    color: $color-accent-dark;
+    text-decoration: underline;
+  }
+}
+
+:focus-visible {
+  outline: $focus-ring;
+  outline-offset: $focus-ring-offset;
+}

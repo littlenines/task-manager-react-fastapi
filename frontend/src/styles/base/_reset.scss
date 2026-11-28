@@ -18,10 +18,8 @@ html {
 }
 
 body {
-  font-size: 1.6rem;
   min-height: 100vh;
   min-height: 100dvh;
-  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-wrap: anywhere;
 }
@@ -87,7 +85,6 @@ h5,
 h6 {
   font-size: inherit;
   font-weight: inherit;
-  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -100,7 +97,6 @@ pre {
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
