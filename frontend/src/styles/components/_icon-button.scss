@@ -1,0 +1,34 @@
+@use '../abstracts' as *;
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: $radius-10;
+  color: $color-text-muted;
+
+  svg {
+    pointer-events: none;
+  }
+
+  &:hover {
+    color: $color-text;
+  }
+
+  &--danger:hover {
+    color: $color-danger;
+  }
+
+  &--primary {
+    color: $color-text-on-accent;
+    background-color: $color-accent;
+
+    &:hover {
+      color: $color-text-on-accent;
+      background-color: $color-accent-dark;
+    }
+  }
+}

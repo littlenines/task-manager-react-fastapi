@@ -1,0 +1,91 @@
+import type { ComponentType } from 'react'
+
+import { IconButton } from '@/components/IconButton'
+import {
+  AlertCircleIcon,
+  CalendarIcon,
+  CheckIcon,
+  EyeIcon,
+  EyeOffIcon,
+  type IconProps,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+  XIcon,
+} from '@/components/icons'
+import '@/styles/pages/_styleguide.scss'
+
+type IconSpec = {
+  name: string
+  Icon: ComponentType<IconProps>
+  usage: string
+  size: number
+  stroke: number
+}
+
+const icons: IconSpec[] = [
+  { name: 'CheckIcon', Icon: CheckIcon, usage: 'Checkbox mark', size: 14, stroke: 3.5 },
+  { name: 'CheckIcon', Icon: CheckIcon, usage: 'Logo', size: 20, stroke: 3 },
+  { name: 'PlusIcon', Icon: PlusIcon, usage: 'Mobile add button', size: 22, stroke: 2.5 },
+  { name: 'TrashIcon', Icon: TrashIcon, usage: 'Delete task', size: 20, stroke: 2 },
+  { name: 'PencilIcon', Icon: PencilIcon, usage: 'Edit task title', size: 16, stroke: 2 },
+  { name: 'CalendarIcon', Icon: CalendarIcon, usage: 'Add a due date', size: 20, stroke: 2 },
+  { name: 'XIcon', Icon: XIcon, usage: 'Clear a date, close a toast', size: 16, stroke: 2 },
+  { name: 'EyeIcon', Icon: EyeIcon, usage: 'Show password', size: 20, stroke: 2 },
+  { name: 'EyeOffIcon', Icon: EyeOffIcon, usage: 'Hide password', size: 20, stroke: 2 },
+  { name: 'AlertCircleIcon', Icon: AlertCircleIcon, usage: 'Error banner', size: 20, stroke: 2 },
+]
+
+export default function Styleguide() {
+  return (
+    <main className="styleguide">
+      <h1 className="styleguide__title">Styleguide</h1>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Icons</h2>
+        <div className="styleguide__scroll">
+          <table className="styleguide__table">
+            <thead>
+              <tr>
+                <th scope="col">Icon</th>
+                <th scope="col">Component</th>
+                <th scope="col">Used for</th>
+                <th scope="col">Size</th>
+                <th scope="col">Stroke</th>
+              </tr>
+            </thead>
+            <tbody>
+              {icons.map(({ name, Icon, usage, size, stroke }) => (
+                <tr key={`${name}-${usage}`}>
+                  <td className="styleguide__icon">
+                    <Icon size={size} strokeWidth={stroke} />
+                  </td>
+                  <td className="styleguide__code">{name}</td>
+                  <td>{usage}</td>
+                  <td>{size}px</td>
+                  <td>{stroke}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Icon buttons</h2>
+        <div className="styleguide__row">
+          <IconButton label="Edit task title" icon={<PencilIcon size={16} />} />
+          <IconButton label="Delete task" variant="danger" icon={<TrashIcon />} />
+          <IconButton label="Add a due date" icon={<CalendarIcon />} />
+          <IconButton label="Clear date" icon={<XIcon size={16} />} />
+          <IconButton label="Show password" icon={<EyeIcon />} />
+          <IconButton
+            label="Add task"
+            variant="primary"
+            icon={<PlusIcon size={22} strokeWidth={2.5} />}
+          />
+        </div>
+      </section>
+    </main>
+  )
+}
