@@ -26,7 +26,7 @@ const TextField = ({
   const hintId = `${fieldId}-hint`
   const errorId = `${fieldId}-error`
   
-  const describedBy = [hint && hintId, error && errorId].filter(Boolean).join(" ") || undefined
+  const describedBy = error ? errorId : hint ? hintId : undefined
 
   const fieldClasses = [styles["text-field"], fullWidth && styles["text-field--full"]].filter(Boolean).join(" ")
   const inputClasses = [styles["text-field-input"], error && styles["text-field-input--error"],].filter(Boolean).join(" ")
@@ -43,8 +43,11 @@ const TextField = ({
         aria-describedby={describedBy}
         {...props}
       />
-      {hint && <FieldMessage id={hintId}>{hint}</FieldMessage>}
-      {error && <FieldMessage id={errorId} tone="error">{error}</FieldMessage>}
+      {error ? (
+        <FieldMessage id={errorId} tone="error">{error}</FieldMessage>
+      ) : (
+        hint && <FieldMessage id={hintId}>{hint}</FieldMessage>
+      )}
     </div>
   )
 }
