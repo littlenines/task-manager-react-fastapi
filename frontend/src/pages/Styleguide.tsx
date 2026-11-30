@@ -5,6 +5,7 @@ import Button from "@/components/ui/Button"
 import Pill from "@/components/ui/Pill"
 import Checkbox from "@/components/ui/Checkbox"
 import Chip from "@/components/ui/Chip"
+import SegmentedControl from "@/components/ui/SegmentedControl"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -38,6 +39,12 @@ const icons: IconSpec[] = [
   { name: "EyeIcon", Icon: EyeIcon, usage: "Show password", size: 20, stroke: 2 },
   { name: "EyeOffIcon", Icon: EyeOffIcon, usage: "Hide password", size: 20, stroke: 2 },
   { name: "AlertCircleIcon", Icon: AlertCircleIcon, usage: "Error banner", size: 20, stroke: 2 },
+]
+
+const SEGMENTS = [
+  { text: "All", to: "#", active: true },
+  { text: "Open", to: "#" },
+  { text: "Done", to: "#" },
 ]
 
 export default function Styleguide() {
@@ -123,6 +130,13 @@ export default function Styleguide() {
           <Chip to={"#"} replace selected>All</Chip>
           <Chip to={"#"} replace>Learning</Chip>
           <Chip to={"#"} replace>Work</Chip>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Segmented Control</h2>
+        <div className="styleguide__row">
+          <SegmentedControl label="Filter by status" segments={SEGMENTS}/>
         </div>
       </section>
     </main>

@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.segmented-control {
+  display: flex;
+  background-color: $color-surface-sunken;
+  padding: 4px;
+  border-radius: $radius-12;
+
+  @include tablet {
+    display: inline-flex;
+    border-radius: $radius-10;
+  }
+}
+
+.segmented-control-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  background-color: transparent;
+  color: $color-text-muted;
+  font-size: $font-size-14;
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-9;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-text-muted;
+  }
+
+  &.active,
+  &.active:hover {
+    color: $color-text;
+    background-color: $color-surface;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  @include tablet {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: $radius-7;
+  }
+}
