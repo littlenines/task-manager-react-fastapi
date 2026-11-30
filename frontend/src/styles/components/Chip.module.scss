@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text;
+  background-color: $color-surface;
+  text-decoration: none;
+  border: 1px solid $color-border-input;
+  border-radius: $radius-pill;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: $font-size-15;
+  font-weight: $font-weight-semibold;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $color-surface-sunken;
+    }
+  }
+
+  &.active {
+    color: $color-text-on-accent;
+    background-color: $color-accent;
+    border-color: $color-accent;
+
+    &:hover {
+      color: $color-text-on-accent;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: $color-accent-dark;
+        border-color: $color-accent-dark;
+      }
+    }
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+  }
+}

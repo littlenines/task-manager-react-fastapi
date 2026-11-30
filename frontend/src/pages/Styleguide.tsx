@@ -4,6 +4,7 @@ import { IconButton } from "@/components/IconButton"
 import Button from "@/components/ui/Button"
 import Pill from "@/components/ui/Pill"
 import Checkbox from "@/components/ui/Checkbox"
+import Chip from "@/components/ui/Chip"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -113,6 +114,15 @@ export default function Styleguide() {
           <Checkbox label="Unchecked" />
           <Checkbox label="Checked" defaultChecked />
           <Checkbox label="Disabled" disabled />
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Chip</h2>
+        <div className="styleguide__row">
+          <Chip to={"#"} replace selected>All</Chip>
+          <Chip to={"#"} replace>Learning</Chip>
+          <Chip to={"#"} replace>Work</Chip>
         </div>
       </section>
     </main>
