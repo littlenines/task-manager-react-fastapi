@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.text-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.text-field--full {
+  flex: 1;
+  min-width: 0;
+}
+
+.text-field-label {
+  font-size: $font-size-14;
+  font-weight: $font-weight-semibold;
+  margin-bottom: 8px;
+}
+
+.text-field-input {
+  background-color: $color-surface;
+  color: $color-text;
+  border: 1px solid $color-border-input;
+  min-height: 52px;
+  border-radius: $radius-12;
+  padding: 0 14px;
+  font-size: $font-size-16;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus-visible {
+    border-color: $color-accent;
+  }
+
+  @include tablet {
+    min-height: 48px;
+    border-radius: $radius-10;
+    font-size: $font-size-15;
+  }
+}
+
+.text-field-input--error,
+.text-field-input--error:focus-visible {
+  border-color: $color-danger;
+}

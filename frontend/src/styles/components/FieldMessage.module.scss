@@ -1,0 +1,14 @@
+@use "abstracts" as *;
+
+.message {
+  margin-top: 6px;
+  font-size: $font-size-13;
+}
+
+.hint {
+  color: $color-text-muted;
+}
+
+.error {
+  color: $color-danger;
+}

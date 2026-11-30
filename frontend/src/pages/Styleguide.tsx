@@ -6,6 +6,7 @@ import Pill from "@/components/ui/Pill"
 import Checkbox from "@/components/ui/Checkbox"
 import Chip from "@/components/ui/Chip"
 import SegmentedControl from "@/components/ui/SegmentedControl"
+import TextField from "@/components/ui/TextField"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -137,6 +138,18 @@ export default function Styleguide() {
         <h2 className="styleguide__heading">Segmented Control</h2>
         <div className="styleguide__row">
           <SegmentedControl label="Filter by status" segments={SEGMENTS}/>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Text Field</h2>
+        <div className="styleguide__row">
+          <TextField label="Email"/>
+          <TextField label="Error" error="This is an error message"/>
+          <TextField label="No label" placeholder="No label" hideLabel/>
+        </div>
+        <div className="styleguide__row">
+          <TextField label="Full width" fullWidth hint="This is a hint"/>
         </div>
       </section>
     </main>
