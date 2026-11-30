@@ -1,7 +1,7 @@
-import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
+import { lazy, Suspense } from "react"
+import { Route, Routes } from "react-router"
 
-const Styleguide = import.meta.env.DEV ? lazy(() => import('@/pages/Styleguide')) : null
+const Styleguide = import.meta.env.DEV ? lazy(() => import("@/pages/Styleguide")) : null
 
 function App() {
   return (

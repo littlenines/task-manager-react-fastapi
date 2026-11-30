@@ -1,8 +1,9 @@
-import type { ComponentType } from 'react'
+import type { ComponentType } from "react"
 
-import { IconButton } from '@/components/IconButton'
-import Button from '@/components/ui/Button'
-import Pill from '@/components/ui/Pill'
+import { IconButton } from "@/components/IconButton"
+import Button from "@/components/ui/Button"
+import Pill from "@/components/ui/Pill"
+import Checkbox from "@/components/ui/Checkbox"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -14,8 +15,8 @@ import {
   PlusIcon,
   TrashIcon,
   XIcon,
-} from '@/components/icons'
-import '@/styles/pages/_styleguide.scss'
+} from "@/components/icons"
+import "@/styles/pages/_styleguide.scss"
 
 type IconSpec = {
   name: string
@@ -26,16 +27,16 @@ type IconSpec = {
 }
 
 const icons: IconSpec[] = [
-  { name: 'CheckIcon', Icon: CheckIcon, usage: 'Checkbox mark', size: 14, stroke: 3.5 },
-  { name: 'CheckIcon', Icon: CheckIcon, usage: 'Logo', size: 20, stroke: 3 },
-  { name: 'PlusIcon', Icon: PlusIcon, usage: 'Mobile add button', size: 22, stroke: 2.5 },
-  { name: 'TrashIcon', Icon: TrashIcon, usage: 'Delete task', size: 20, stroke: 2 },
-  { name: 'PencilIcon', Icon: PencilIcon, usage: 'Edit task title', size: 16, stroke: 2 },
-  { name: 'CalendarIcon', Icon: CalendarIcon, usage: 'Add a due date', size: 20, stroke: 2 },
-  { name: 'XIcon', Icon: XIcon, usage: 'Clear a date, close a toast', size: 16, stroke: 2 },
-  { name: 'EyeIcon', Icon: EyeIcon, usage: 'Show password', size: 20, stroke: 2 },
-  { name: 'EyeOffIcon', Icon: EyeOffIcon, usage: 'Hide password', size: 20, stroke: 2 },
-  { name: 'AlertCircleIcon', Icon: AlertCircleIcon, usage: 'Error banner', size: 20, stroke: 2 },
+  { name: "CheckIcon", Icon: CheckIcon, usage: "Checkbox mark", size: 14, stroke: 3.5 },
+  { name: "CheckIcon", Icon: CheckIcon, usage: "Logo", size: 20, stroke: 3 },
+  { name: "PlusIcon", Icon: PlusIcon, usage: "Mobile add button", size: 22, stroke: 2.5 },
+  { name: "TrashIcon", Icon: TrashIcon, usage: "Delete task", size: 20, stroke: 2 },
+  { name: "PencilIcon", Icon: PencilIcon, usage: "Edit task title", size: 16, stroke: 2 },
+  { name: "CalendarIcon", Icon: CalendarIcon, usage: "Add a due date", size: 20, stroke: 2 },
+  { name: "XIcon", Icon: XIcon, usage: "Clear a date, close a toast", size: 16, stroke: 2 },
+  { name: "EyeIcon", Icon: EyeIcon, usage: "Show password", size: 20, stroke: 2 },
+  { name: "EyeOffIcon", Icon: EyeOffIcon, usage: "Hide password", size: 20, stroke: 2 },
+  { name: "AlertCircleIcon", Icon: AlertCircleIcon, usage: "Error banner", size: 20, stroke: 2 },
 ]
 
 export default function Styleguide() {
@@ -95,7 +96,7 @@ export default function Styleguide() {
           <Button>Add task</Button>
           <Button isLoading>Add task</Button>
           <Button disabled>Disabled</Button>
-          <Button variant='quiet'>Quiet</Button>
+          <Button variant="quiet">Quiet</Button>
         </div>
       </section>
 
@@ -103,6 +104,15 @@ export default function Styleguide() {
         <h2 className="styleguide__heading">Pill</h2>
         <div className="styleguide__row">
           <Pill>Learning</Pill>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Checkbox</h2>
+        <div className="styleguide__row">
+          <Checkbox label="Unchecked" />
+          <Checkbox label="Checked" defaultChecked />
+          <Checkbox label="Disabled" disabled />
         </div>
       </section>
     </main>

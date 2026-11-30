@@ -1,4 +1,4 @@
-import { Icon, type IconProps } from './Icon'
+import { Icon, type IconProps } from "./Icon"
 
 export function XIcon(props: IconProps) {
   return (

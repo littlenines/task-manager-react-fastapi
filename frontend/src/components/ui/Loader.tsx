@@ -4,10 +4,8 @@ type LoaderProps = {
   className?: string
 }
 
-const Loader = ({className = ""}: LoaderProps) => {
-  return (
-    <span className={[styles.loader, className].filter(Boolean).join(' ')}/>
-  )
+const Loader = ({ className = "" }: LoaderProps) => {
+  return <span className={[styles.loader, className].filter(Boolean).join(" ")} />
 }
 
 export default Loader

@@ -1,10 +1,10 @@
-export { AlertCircleIcon } from './AlertCircleIcon'
-export { CalendarIcon } from './CalendarIcon'
-export { CheckIcon } from './CheckIcon'
-export { EyeIcon } from './EyeIcon'
-export { EyeOffIcon } from './EyeOffIcon'
-export type { IconProps } from './Icon'
-export { PencilIcon } from './PencilIcon'
-export { PlusIcon } from './PlusIcon'
-export { TrashIcon } from './TrashIcon'
-export { XIcon } from './XIcon'
+export { AlertCircleIcon } from "./AlertCircleIcon"
+export { CalendarIcon } from "./CalendarIcon"
+export { CheckIcon } from "./CheckIcon"
+export { EyeIcon } from "./EyeIcon"
+export { EyeOffIcon } from "./EyeOffIcon"
+export type { IconProps } from "./Icon"
+export { PencilIcon } from "./PencilIcon"
+export { PlusIcon } from "./PlusIcon"
+export { TrashIcon } from "./TrashIcon"
+export { XIcon } from "./XIcon"

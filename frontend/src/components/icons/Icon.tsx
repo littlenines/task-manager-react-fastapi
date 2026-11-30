@@ -1,11 +1,11 @@
-import type { ComponentProps } from 'react'
+import type { ComponentProps } from "react"
 
-export type IconProps = ComponentProps<'svg'> & {
+export type IconProps = ComponentProps<"svg"> & {
   size?: number | string
 }
 
 export function Icon({ size = 20, strokeWidth = 2, children, ...props }: IconProps) {
-  const labelled = Boolean(props['aria-label'] || props['aria-labelledby'])
+  const labelled = Boolean(props["aria-label"] || props["aria-labelledby"])
 
   return (
     <svg
@@ -18,7 +18,7 @@ export function Icon({ size = 20, strokeWidth = 2, children, ...props }: IconPro
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden={labelled ? undefined : true}
-      role={labelled ? 'img' : undefined}
+      role={labelled ? "img" : undefined}
       focusable="false"
       {...props}
     >
