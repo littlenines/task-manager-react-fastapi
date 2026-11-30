@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 
 import { IconButton } from '@/components/IconButton'
 import Button from '@/components/ui/Button'
+import Pill from '@/components/ui/Pill'
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -95,6 +96,13 @@ export default function Styleguide() {
           <Button isLoading>Add task</Button>
           <Button disabled>Disabled</Button>
           <Button variant='quiet'>Quiet</Button>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Pill</h2>
+        <div className="styleguide__row">
+          <Pill>Learning</Pill>
         </div>
       </section>
     </main>
