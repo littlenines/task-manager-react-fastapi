@@ -7,6 +7,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0;
+  border: 1px solid transparent;
   border-radius: $radius-10;
   color: $color-text-muted;
 
@@ -14,19 +15,41 @@
     pointer-events: none;
   }
 
-  &:hover {
-    color: $color-text;
+  &:disabled {
+    opacity: 50%;
+    cursor: not-allowed;
   }
 
-  &--danger:hover {
-    color: $color-danger;
+  &:active {
+    color: $color-text;
   }
 
   &--primary {
     color: $color-text-on-accent;
     background-color: $color-accent;
+  }
 
-    &:hover {
+  &--primary:active {
+    color: $color-text-on-accent;
+    background-color: $color-accent-dark;
+  }
+
+  &--danger:active {
+    color: $color-danger;
+    background-color: $color-danger-light;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: $color-text;
+    }
+
+    &--danger:hover:not(:disabled) {
+      color: $color-danger;
+      background-color: $color-danger-light;
+    }
+
+    &--primary:hover:not(:disabled) {
       color: $color-text-on-accent;
       background-color: $color-accent-dark;
     }

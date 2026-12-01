@@ -33,6 +33,12 @@
     border-color: $color-accent;
   }
 
+  @media (hover: hover) {
+    &:hover:not(:focus):not(:disabled):not([aria-invalid="true"]) {
+      border-color: $color-text-muted;
+    }
+  }
+
   @include tablet {
     min-height: 48px;
     border-radius: $radius-10;

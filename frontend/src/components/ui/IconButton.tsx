@@ -7,14 +7,14 @@ type IconButtonProps = Omit<ComponentProps<"button">, "children" | "aria-label">
   variant?: "default" | "danger" | "primary"
 }
 
-export function IconButton({
+const IconButton = ({
   label,
   icon,
   variant = "default",
   type = "button",
   className,
   ...props
-}: IconButtonProps) {
+}: IconButtonProps) => {
   const classes = [styles["icon-button"], styles[`icon-button--${variant}`], className]
     .filter(Boolean)
     .join(" ")
@@ -25,3 +25,5 @@ export function IconButton({
     </button>
   )
 }
+
+export default IconButton

@@ -1,7 +1,8 @@
 import type { ComponentType } from "react"
 
-import { IconButton } from "@/components/IconButton"
+import IconButton from "@/components/ui/IconButton"
 import Button from "@/components/ui/Button"
+import Logo from "@/components/ui/Logo"
 import Pill from "@/components/ui/Pill"
 import Checkbox from "@/components/ui/Checkbox"
 import Chip from "@/components/ui/Chip"
@@ -106,6 +107,14 @@ export default function Styleguide() {
           <Button isLoading>Add task</Button>
           <Button disabled>Disabled</Button>
           <Button variant="quiet">Quiet</Button>
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Logo</h2>
+        <div className="styleguide__row">
+          <Logo label="Taskboard" />
+          <Logo size="lg" label="Taskboard" />
         </div>
       </section>
 

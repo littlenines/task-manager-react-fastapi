@@ -1,0 +1,21 @@
+@use "abstracts" as *;
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  background-color: $color-accent;
+  color: $color-text-on-accent;
+}
+
+.logo--md {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-8;
+}
+
+.logo--lg {
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-9;
+}
