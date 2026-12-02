@@ -4,7 +4,7 @@ import styles from "@/styles/components/Button.module.scss"
 
 type ButtonProps = ComponentProps<"button"> & {
   isLoading?: boolean
-  variant?: "primary" | "quiet"
+  variant?: "primary" | "quiet" | "link"
 }
 
 const Button = ({

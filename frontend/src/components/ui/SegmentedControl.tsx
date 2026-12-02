@@ -7,7 +7,7 @@ type Segment = ComponentProps<typeof Link> & {
   active?: boolean
 }
 
-type SegmentedControlProps = {
+export type SegmentedControlProps = {
   label: string
   segments: Segment[]
 }

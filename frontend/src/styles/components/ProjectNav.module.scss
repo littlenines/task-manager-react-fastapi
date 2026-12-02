@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.project-nav-title {
+  font-size: $font-size-12;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+  color: $color-text-muted;
+  padding: 0 12px;
+  margin-bottom: 6px;
+}
+
+.project-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: $radius-8;
+  color: $color-text;
+  font-size: $font-size-15;
+  font-weight: $font-weight-medium;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-text;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $color-surface-sunken;
+    }
+  }
+
+  &.active {
+    color: $color-accent-dark;
+    background-color: $color-accent-light;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background-color: Highlight;
+    }
+  }
+}
+
+.project-nav-count {
+  font-size: $font-size-13;
+  font-weight: $font-weight-semibold;
+}

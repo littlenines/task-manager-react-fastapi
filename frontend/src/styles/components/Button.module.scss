@@ -62,3 +62,25 @@
     }
   }
 }
+
+.variant-link {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  background-color: transparent;
+  color: $color-accent;
+  font-weight: $font-weight-regular;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  border: 0;
+
+  &:active {
+    color: $color-accent-dark;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: $color-accent-dark;
+    }
+  }
+}

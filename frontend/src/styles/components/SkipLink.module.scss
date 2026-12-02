@@ -1,0 +1,27 @@
+@use "abstracts" as *;
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: $radius-8;
+  background-color: $color-accent;
+  color: $color-text-on-accent;
+  font-weight: $font-weight-semibold;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:hover {
+    color: $color-text-on-accent;
+  }
+
+  &:focus {
+    transform: none;
+  }
+}
