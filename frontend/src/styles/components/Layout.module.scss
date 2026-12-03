@@ -8,10 +8,12 @@
 }
 
 .main {
+  padding: 0px 20px;
+
   &:focus {
     outline: none;
   }
-  
+
   @include tablet {
     padding: 32px 40px;
   }
@@ -37,11 +39,12 @@
   align-items: flex-start;
 }
 
-.header-row--hidden {
+.header-row--tablet {
   display: none;
 
   @include tablet {
     display: flex;
+    margin-bottom: 20px;
   }
 }
 

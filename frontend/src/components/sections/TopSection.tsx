@@ -2,12 +2,17 @@ import SegmentedControl from "../ui/SegmentedControl"
 import type { SegmentedControlProps } from "../ui/SegmentedControl"
 import styles from "@/styles/components/Layout.module.scss"
 
-const TopSection = ({ segments }: Omit<SegmentedControlProps, "label">) => {
+type TopSectionProps = Omit<SegmentedControlProps, "label"> & {
+  openedCount: number
+  project?: string
+}
+
+const TopSection = ({ segments, openedCount, project }: TopSectionProps) => {
   return (
-    <section className={[styles["header-row"], styles["header-row--hidden"]].join(" ")}>
+    <section className={[styles["header-row"], styles["header-row--tablet"]].join(" ")}>
       <div>
         <h1 className={styles["header-title"]}>Tasks</h1>
-        <p className={styles["header-info"]}>4 open in all projects</p>
+        <p className={styles["header-info"]}>{openedCount || 0} open in {project ? project : "all projects"}</p>
       </div>
       <SegmentedControl label="Filter by status" segments={segments} />
     </section>

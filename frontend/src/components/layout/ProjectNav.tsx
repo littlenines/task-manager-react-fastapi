@@ -39,7 +39,7 @@ const ProjectNav = ({ projects, allCount }: ProjectNavProps) => {
               className={[styles["project-nav-link"], active ? styles.active : undefined]
                 .filter(Boolean)
                 .join(" ")}
-              aria-label={`${name}, ${count} open`}
+              aria-label={`${name}, ${count} ${count === 1 ? "task" : "tasks"}`}
               aria-current={active ? "true" : undefined}
             >
               {name}

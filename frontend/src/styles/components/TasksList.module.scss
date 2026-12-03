@@ -1,0 +1,86 @@
+@use "abstracts" as *;
+
+.tasks-list {
+  border: 1px solid $color-border;
+  border-radius: $radius-14;
+  background-color: $color-surface;
+
+  li {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      "check title title"
+      "check pill  date";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+    padding: 8px 12px;
+    border-bottom: 1px solid $color-border-subtle;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    @include tablet {
+      grid-template-columns: auto 1fr auto 80px 32px;
+      grid-template-areas: "check title pill date id";
+      column-gap: 16px;
+      padding: 6px 20px;
+    }
+  }
+
+  .tasks-list-check {
+    display: contents;
+
+    > :first-child {
+      grid-area: check;
+    }
+
+    > :last-child {
+      grid-area: title;
+    }
+
+    &:has(input:checked) > :last-child {
+      color: $color-text-muted;
+      text-decoration: line-through;
+    }
+  }
+}
+
+.tasks-list-empty {
+  border: 1px solid $color-border;
+  border-radius: $radius-14;
+  background-color: $color-surface;
+  padding: 40px 20px;
+  text-align: center;
+  color: $color-text-muted;
+  font-size: $font-size-13;
+}
+
+.tasks-list-pill {
+  grid-area: pill;
+}
+
+.tasks-list-date {
+  grid-area: date;
+  color: $color-text-muted;
+  font-size: $font-size-13;
+  font-weight: $font-weight-medium;
+
+  @include tablet {
+    text-align: right;
+  }
+}
+
+.tasks-list-id {
+  grid-area: id;
+  display: none;
+  text-align: right;
+  color: $color-text-muted;
+  font-size: $font-size-12;
+  font-weight: $font-weight-medium;
+
+  @include tablet {
+    display: block;
+  }
+}

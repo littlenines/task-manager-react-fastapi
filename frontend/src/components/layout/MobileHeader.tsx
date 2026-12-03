@@ -8,9 +8,10 @@ import styles from "@/styles/components/Layout.module.scss"
 
 type MobileHeaderProps = Omit<SegmentedControlProps, "label"> & {
   projects: Project[]
+  openedCount: number
 }
 
-const MobileHeader = ({segments, projects}: MobileHeaderProps) => {
+const MobileHeader = ({segments, projects, openedCount}: MobileHeaderProps) => {
   const { project, linkTo } = useFilters()
 
   return (
@@ -18,7 +19,7 @@ const MobileHeader = ({segments, projects}: MobileHeaderProps) => {
       <div className={styles["header-row"]}>
         <div>
           <h1 className={styles["header-title"]}>Tasks</h1>
-          <p className={styles["header-info"]}>4 open in all projects</p>
+          <p className={styles["header-info"]}>{openedCount || 0} open in {project ? project : "all projects"}</p>
         </div>
         <Button variant="link">Sign out</Button>
       </div>
