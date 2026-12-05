@@ -1,0 +1,23 @@
+@use "abstracts" as *;
+
+.add-bar-mobile {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 20px calc(#{$add-bar-padding} + env(safe-area-inset-bottom));
+  border-top: 1px solid $color-border;
+  background-color: $color-surface;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.add-bar-mobile-button {
+  width: $control-width;
+  height: $control-height;
+}

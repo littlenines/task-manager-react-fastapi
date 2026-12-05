@@ -9,6 +9,7 @@
 
 .main {
   padding: 0px 20px;
+  padding-bottom: calc($add-bar-height + env(safe-area-inset-bottom));
 
   &:focus {
     outline: none;

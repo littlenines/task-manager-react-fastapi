@@ -3,6 +3,8 @@ import SkipLink from "./ui/SkipLink"
 import MobileHeader from "./layout/MobileHeader"
 import Sidebar from "./layout/Sidebar"
 import TopSection from "./sections/TopSection"
+import AddBarMobile from "./sections/AddBarMobile"
+import AddBarDesktop from "./sections/AddBarDesktop"
 import TasksList from "./sections/TasksList"
 import { useFilters } from "@/hooks/useFilters"
 import { tasks as initialTasks } from "@/mocks/tasks"
@@ -44,7 +46,9 @@ const AppShell = () => {
       <Sidebar projects={projects} allCount={tasks.length} />
       <main id="main" tabIndex={-1} className={styles.main}>
         <TopSection segments={segments} openedCount={openCount} project={project} />
+        <AddBarDesktop/>
         <TasksList tasks={visibleTasks} onToggle={toggleTask}/>
+        <AddBarMobile />
       </main>
     </div>
   )
