@@ -1,3 +1,4 @@
+import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
@@ -17,7 +18,7 @@ describe("Button", () => {
 
   it("can be a submit button", () => {
     render(<Button type="submit">Save</Button>)
-    expect(screen.getByRole("button", {name: "Save"})).toHaveAttribute("type", "submit")
+    expect(screen.getByRole("button", { name: "Save" })).toHaveAttribute("type", "submit")
   })
 
   it("calls onClick when clicked", async () => {
@@ -78,5 +79,67 @@ describe("Button", () => {
     await user.click(button)
 
     expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("calls onClick when using Enter key", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(<Button onClick={onClick}>Save</Button>)
+    const button = screen.getByRole("button", { name: "Save" })
+
+    await user.tab()
+    expect(button).toHaveFocus()
+
+    await user.keyboard("{Enter}")
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("calls onClick when using Space key", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(<Button onClick={onClick}>Save</Button>)
+    const button = screen.getByRole("button", { name: "Save" })
+
+    await user.tab()
+    expect(button).toHaveFocus()
+
+    await user.keyboard(" ")
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("forwards ref", () => {
+    const ref = createRef<HTMLButtonElement>()
+
+    render(<Button ref={ref}>Save</Button>)
+
+    const button = screen.getByRole("button", { name: "Save" })
+
+    expect(ref.current).toBe(button)
+  })
+
+  it("forwards id attribute", () => {
+    render(<Button id="save">Save</Button>)
+
+    const button = screen.getByRole("button", { name: "Save" })
+
+    expect(button).toHaveAttribute("id", "save")
+  })
+
+  it("forwards className", () => {
+    render(<Button className="save">Save</Button>)
+
+    const button = screen.getByRole("button", { name: "Save" })
+
+    expect(button).toHaveClass("save")
+  })
+
+  it("forwards data attribute", () => {
+    render(<Button data-track="save">Save</Button>)
+
+    const button = screen.getByRole("button", { name: "Save" })
+
+    expect(button).toHaveAttribute("data-track", "save")
   })
 })
