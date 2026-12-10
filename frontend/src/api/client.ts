@@ -34,11 +34,14 @@ const toApiError = (error: AxiosError<ErrorBody>): ApiError => {
   }
 
   const message = typeof data?.detail === "string" ? data.detail : "Something went wrong."
-  
+
   return new ApiError(kind, message, status)
 }
 
 api.interceptors.response.use(
   (response) => response,
-  (error) => Promise.reject(axios.isAxiosError(error) ? toApiError(error) : error),
+  (error) => {
+    if (axios.isCancel(error)) return Promise.reject(error)
+    return Promise.reject(axios.isAxiosError(error) ? toApiError(error) : error)
+  },
 )

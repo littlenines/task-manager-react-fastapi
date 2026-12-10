@@ -7,10 +7,10 @@
 
   li {
     display: grid;
-    grid-template-columns: auto auto 1fr;
+    grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
-      "check title title"
-      "check pill  date";
+      "check title title delete"
+      "check pill date delete";
     align-items: center;
     column-gap: 8px;
     row-gap: 4px;
@@ -23,9 +23,9 @@
 
     @include tablet {
       grid-template-columns: auto 1fr auto 80px 32px;
-      grid-template-areas: "check title pill date id";
+      grid-template-areas: "check title pill date id delete";
       column-gap: 16px;
-      padding: 6px 20px;
+      padding: 6px 8px 6px 20px;
     }
   }
 
@@ -83,4 +83,8 @@
   @include tablet {
     display: block;
   }
+}
+
+.tasks-list-delete {
+  grid-area: delete;
 }

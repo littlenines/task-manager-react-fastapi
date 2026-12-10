@@ -9,8 +9,8 @@ export type TaskCreate = {
 
 export type TaskUpdate = Partial<Omit<Task, "id">>
 
-export const getTasks = async () => {
-  const { data } = await api.get<Task[]>("/tasks")
+export const getTasks = async (signal?: AbortSignal) => {
+  const { data } = await api.get<Task[]>("/tasks", { signal })
   return data
 }
 
