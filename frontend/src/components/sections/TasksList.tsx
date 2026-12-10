@@ -1,8 +1,5 @@
-import Checkbox from "../ui/Checkbox"
-import Pill from "../ui/Pill"
-import IconButton from "../ui/IconButton"
-import { TrashIcon } from "../icons"
 import type { Task } from "@/types/task"
+import TaskRow from "./TaskRow"
 import styles from "@/styles/components/TasksList.module.scss"
 
 type TasksListProps = {
@@ -19,28 +16,16 @@ const TasksList = ({ tasks, onToggle, onDelete }: TasksListProps) => {
   return (
     <ul className={styles["tasks-list"]}>
       {tasks.map(({ id, title, project, due, done }) => (
-        <li key={id}>
-          <Checkbox
-            checked={done}
-            onChange={() => onToggle(id)}
-            label={title}
-            className={styles["tasks-list-check"]}
-          />
-          <Pill className={styles["tasks-list-pill"]}>{project}</Pill>
-          {due && (
-            <time dateTime={due} className={styles["tasks-list-date"]}>
-              {due}
-            </time>
-          )}
-          <span className={styles["tasks-list-id"]}>#{id}</span>
-          <IconButton
-            label="Delete task"
-            variant="danger"
-            onClick={() => onDelete(id)}
-            className={styles["tasks-list-delete"]}
-            icon={<TrashIcon />}
-          />
-        </li>
+        <TaskRow
+          key={id} 
+          id={id}
+          done={done}
+          onToggle={onToggle}
+          title={title}
+          project={project}
+          due={due}
+          onDelete={onDelete}
+        />
       ))}
     </ul>
   )

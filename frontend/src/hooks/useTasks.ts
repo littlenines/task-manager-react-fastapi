@@ -6,6 +6,8 @@ import type { Task } from "@/types/task"
 const useTasks = () => {
   const [tasks, setTasks] = useState<Task[]>([])
   const [title, setTitle] = useState("")
+  const [error, setError] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState<boolean>(true)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -14,8 +16,12 @@ const useTasks = () => {
       .then((data) => setTasks(data))
       .catch((error) => {
         if (axios.isCancel(error)) return
+        setError(error.message)
       })
-      
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false)
+      })
+
     return () => controller.abort()
   }, [])
 
@@ -68,7 +74,7 @@ const useTasks = () => {
     }
   }
 
-  return { tasks, title, handleTask, handleSubmit, toggleTask, onDelete }
+  return { tasks, error, isLoading, title, handleTask, handleSubmit, toggleTask, onDelete }
 }
 
 export default useTasks
