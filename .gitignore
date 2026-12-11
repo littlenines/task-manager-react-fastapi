@@ -17,6 +17,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+!.env.test
 
 # Node / frontend
 node_modules/

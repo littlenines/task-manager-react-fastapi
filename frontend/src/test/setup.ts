@@ -1,5 +1,11 @@
 import "@testing-library/jest-dom/vitest"
-import {afterEach} from "vitest"
-import {cleanup} from "@testing-library/react"
+import { afterAll, afterEach, beforeAll } from "vitest"
+import { cleanup } from "@testing-library/react"
+import { server } from "@/mocks/server"
 
-afterEach(cleanup)
+beforeAll(() => server.listen({ onUnhandledFrame: "error" }))
+afterEach(() => {
+  cleanup()
+  server.resetHandlers()
+})
+afterAll(() => server.close())
