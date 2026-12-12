@@ -181,4 +181,26 @@ describe("Tasks page", () => {
 
     expect(screen.getAllByRole("button", {name: "Edit task"})[0]).toHaveFocus()
   })
+
+  it("removes the task when deleted", async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await screen.findByRole("checkbox", {name: "Model a Task with Pydantic"})
+    await user.click(screen.getAllByRole("button", {name: "Delete task"})[0])
+
+    expect(screen.queryByRole("checkbox", {name: "Model a Task with Pydantic"})).not.toBeInTheDocument()
+  })
+
+  it("puts the task back when deleting fails", async () => {
+    const user = userEvent.setup()
+    server.use(http.delete("*/tasks/:id", () => HttpResponse.json({detail: "This fails"}, {status: 500})))
+
+    renderPage()
+
+    await screen.findByRole("checkbox", {name: "Model a Task with Pydantic"})
+    await user.click(screen.getAllByRole("button", {name: "Delete task"})[0])
+
+    expect(await screen.findByRole("checkbox", {name: "Model a Task with Pydantic"})).toBeInTheDocument()
+  })
 })
