@@ -9,8 +9,8 @@
     display: grid;
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
-      "check title title delete"
-      "check pill date delete";
+      "check title title edit delete"
+      "check pill date edit delete";
     align-items: center;
     column-gap: 8px;
     row-gap: 4px;
@@ -23,7 +23,7 @@
 
     @include tablet {
       grid-template-columns: auto 1fr auto 80px 32px;
-      grid-template-areas: "check title pill date id delete";
+      grid-template-areas: "check title pill date id edit delete";
       column-gap: 16px;
       padding: 6px 8px 6px 20px;
     }
@@ -87,4 +87,12 @@
 
 .tasks-list-delete {
   grid-area: delete;
+}
+
+.tasks-list-edit {
+  grid-area: edit;
+}
+
+.tasks-list-edit-form {
+  grid-area: title;
 }

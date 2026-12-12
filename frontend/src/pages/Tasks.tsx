@@ -8,7 +8,7 @@ import useTasks from "@/hooks/useTasks"
 import useVisibleTasks from "@/hooks/useVisibleTasks"
 
 const Tasks = () => {
-  const { tasks, error, title, handleTask, handleSubmit, toggleTask, onDelete } = useTasks()
+  const { tasks, error, title, handleTask, handleSubmit, toggleTask, onRename, onDelete } = useTasks()
 
   const { project, segments, visibleTasks, projects, openCount } = useVisibleTasks(tasks)
 
@@ -23,7 +23,7 @@ const Tasks = () => {
       {error ? (
         <p role="alert">{error}</p>
       ) : (
-        <TasksList tasks={visibleTasks} onToggle={toggleTask} onDelete={onDelete} />
+        <TasksList tasks={visibleTasks} onToggle={toggleTask} onRename={onRename} onDelete={onDelete} />
       )}
       <AddBarMobile title={title} onTitleChange={handleTask} onSubmit={handleSubmit} />
     </AppShell>

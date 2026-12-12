@@ -47,20 +47,26 @@ const useTasks = () => {
 
   const handleTask = (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value)
 
-  const toggleTask = async (id: number) => {
+  const changeTask = async (id: number, changes: Partial<Task>) => {
     const task = findTask(id)
 
     if (!task) return
 
-    replaceTask(id, { done: !task.done })
+    replaceTask(id, changes)
 
     try {
-      const saved = await updateTask(id, { done: !task.done })
-      replaceTask(id, saved)
+      replaceTask(id, await updateTask(id, changes))
     } catch {
-      replaceTask(id, { done: task.done })
+      replaceTask(id, task)
     }
   }
+
+  const toggleTask = (id: number) => {
+    const task = findTask(id)
+    if (task) changeTask(id, { done: !task.done })
+  }
+
+  const onRename = (id: number, title: string) => changeTask(id, { title })
 
   const onDelete = async (id: number) => {
     const previous = tasks
@@ -74,7 +80,7 @@ const useTasks = () => {
     }
   }
 
-  return { tasks, error, isLoading, title, handleTask, handleSubmit, toggleTask, onDelete }
+  return { tasks, error, isLoading, title, handleTask, handleSubmit, toggleTask, onRename, onDelete }
 }
 
 export default useTasks
