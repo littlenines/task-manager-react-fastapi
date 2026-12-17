@@ -6,7 +6,6 @@ import AddBarMobile from "@/components/sections/AddBarMobile"
 import TasksList from "@/components/sections/TasksList"
 import useTasks from "@/hooks/useTasks"
 import useVisibleTasks from "@/hooks/useVisibleTasks"
-import { useFilters } from "@/hooks/useFilters"
 
 const Tasks = () => {
   const {
@@ -21,7 +20,7 @@ const Tasks = () => {
     startNewProject,
     cancelNewProject,
     toggleTask,
-    onRename,
+    changeTask,
     onDelete,
   } = useTasks()
 
@@ -48,7 +47,7 @@ const Tasks = () => {
       {error ? (
         <p role="alert">{error}</p>
       ) : (
-        <TasksList tasks={visibleTasks} onToggle={toggleTask} onRename={onRename} onDelete={onDelete} />
+        <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />
       )}
       <AddBarMobile
         title={title}

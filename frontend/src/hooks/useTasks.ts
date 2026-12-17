@@ -81,8 +81,6 @@ const useTasks = () => {
     if (task) changeTask(id, { done: !task.done })
   }
 
-  const onRename = (id: number, title: string) => changeTask(id, { title })
-
   const onDelete = async (id: number) => {
     const previous = tasks
 
@@ -108,7 +106,7 @@ const useTasks = () => {
     startNewProject,
     cancelNewProject,
     toggleTask,
-    onRename,
+    changeTask,
     onDelete,
   }
 }

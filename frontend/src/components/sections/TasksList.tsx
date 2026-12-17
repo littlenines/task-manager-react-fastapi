@@ -4,12 +4,13 @@ import styles from "@/styles/components/TasksList.module.scss"
 
 type TasksListProps = {
   tasks: Task[]
+  projects: { name: string; count: number }[]
   onToggle: (id: number) => void
-  onRename: (id: number, title: string) => void
+  onEdit: (id: number, changes: Partial<Task>) => void
   onDelete: (id: number) => void
 }
 
-const TasksList = ({ tasks, onToggle, onRename, onDelete }: TasksListProps) => {
+const TasksList = ({ tasks, projects, onToggle, onEdit, onDelete }: TasksListProps) => {
   const hasTasks = !!tasks.length
 
   if (!hasTasks) return <p className={styles["tasks-list-empty"]}>Nothing here yet. Add a task.</p>
@@ -18,13 +19,14 @@ const TasksList = ({ tasks, onToggle, onRename, onDelete }: TasksListProps) => {
     <ul className={styles["tasks-list"]}>
       {tasks.map(({ id, title, project, due, done }) => (
         <TaskRow
-          key={id} 
+          key={id}
           id={id}
           done={done}
           onToggle={onToggle}
-          onRename={onRename}
+          onEdit={onEdit}
           title={title}
           project={project}
+          projects={projects}
           due={due}
           onDelete={onDelete}
         />

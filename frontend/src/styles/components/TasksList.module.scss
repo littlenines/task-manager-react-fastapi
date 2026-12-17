@@ -5,7 +5,7 @@
   border-radius: $radius-14;
   background-color: $color-surface;
 
-  li {
+  > li {
     display: grid;
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
@@ -95,4 +95,19 @@
 
 .tasks-list-edit-form {
   grid-area: title;
+}
+
+.tasks-list-edit-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  grid-area: title-start / title-start / pill-end / title-end;
+
+  @include tablet {
+    grid-area: title-start / title-start / title-end / id-end;
+  }
+
+  @include desktop {
+    grid-template-columns: 1fr auto;
+  }
 }
