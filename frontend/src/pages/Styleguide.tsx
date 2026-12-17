@@ -1,5 +1,5 @@
 import type { ComponentType } from "react"
-
+import { useState } from "react"
 import IconButton from "@/components/ui/IconButton"
 import Button from "@/components/ui/Button"
 import Logo from "@/components/ui/Logo"
@@ -8,6 +8,7 @@ import Checkbox from "@/components/ui/Checkbox"
 import Chip from "@/components/ui/Chip"
 import SegmentedControl from "@/components/ui/SegmentedControl"
 import TextField from "@/components/ui/TextField"
+import Select from "@/components/ui/Select"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -50,6 +51,8 @@ const SEGMENTS = [
 ]
 
 export default function Styleguide() {
+  const [project, setProject] = useState("Learning")
+
   return (
     <main className="styleguide">
       <h1 className="styleguide__title">Styleguide</h1>
@@ -92,11 +95,7 @@ export default function Styleguide() {
           <IconButton label="Add a due date" icon={<CalendarIcon />} />
           <IconButton label="Clear date" icon={<XIcon size={16} />} />
           <IconButton label="Show password" icon={<EyeIcon />} />
-          <IconButton
-            label="Add task"
-            variant="primary"
-            icon={<PlusIcon size={22} strokeWidth={2.5} />}
-          />
+          <IconButton label="Add task" variant="primary" icon={<PlusIcon size={22} strokeWidth={2.5} />} />
         </div>
       </section>
 
@@ -137,28 +136,75 @@ export default function Styleguide() {
       <section className="styleguide__section">
         <h2 className="styleguide__heading">Chip</h2>
         <div className="styleguide__row">
-          <Chip to={"#"} replace selected>All</Chip>
-          <Chip to={"#"} replace>Learning</Chip>
-          <Chip to={"#"} replace>Work</Chip>
+          <Chip to={"#"} replace selected>
+            All
+          </Chip>
+          <Chip to={"#"} replace>
+            Learning
+          </Chip>
+          <Chip to={"#"} replace>
+            Work
+          </Chip>
         </div>
       </section>
 
       <section className="styleguide__section">
         <h2 className="styleguide__heading">Segmented Control</h2>
         <div className="styleguide__row">
-          <SegmentedControl label="Filter by status" segments={SEGMENTS}/>
+          <SegmentedControl label="Filter by status" segments={SEGMENTS} />
         </div>
       </section>
 
       <section className="styleguide__section">
         <h2 className="styleguide__heading">Text Field</h2>
         <div className="styleguide__row">
-          <TextField label="Email"/>
-          <TextField label="Error" error="This is an error message"/>
-          <TextField label="No label" placeholder="No label" hideLabel/>
+          <TextField label="Email" />
+          <TextField label="Error" error="This is an error message" />
+          <TextField label="No label" placeholder="No label" hideLabel />
         </div>
         <div className="styleguide__row">
-          <TextField label="Full width" fullWidth hint="This is a hint"/>
+          <TextField label="Full width" fullWidth hint="This is a hint" />
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Select</h2>
+        <div className="styleguide__row">
+          <Select
+            label="Project"
+            options={[
+              { name: "Learning", count: 3 },
+              { name: "Work", count: 2 },
+              { name: "Home", count: 1 },
+            ]}
+            value={project}
+            onChange={setProject}
+            onNew={() => console.log("show the project name field")}
+          />
+          <Select
+            disabled
+            label="Disabled"
+            options={[
+              { name: "Learning", count: 3 },
+              { name: "Work", count: 2 },
+              { name: "Home", count: 1 },
+            ]}
+            value={project}
+            onChange={setProject}
+            onNew={() => console.log("show the project name field")}
+          />
+          <Select
+            variant="pill"
+            label="Disabled"
+            options={[
+              { name: "Learning", count: 3 },
+              { name: "Work", count: 2 },
+              { name: "Home", count: 1 },
+            ]}
+            value={project}
+            onChange={setProject}
+            onNew={() => console.log("show the project name field")}
+          />
         </div>
       </section>
     </main>

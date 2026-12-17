@@ -1,0 +1,159 @@
+@use "abstracts" as *;
+
+.select {
+  position: relative;
+  min-width: 140px;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid $color-border-input;
+  border-radius: $radius-10;
+  background-color: $color-surface;
+  font-size: $font-size-15;
+
+  &:disabled {
+    opacity: 50%;
+    cursor: not-allowed;
+  }
+
+  &[aria-expanded="true"] {
+    border-color: $color-accent;
+    outline: none;
+
+    .select-chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  &--pill {
+    border-radius: $radius-pill;
+  }
+
+  @include tablet {
+    min-height: $control-height-desktop;
+  }
+}
+
+.select-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: rgb(23 32 28 / 60%);
+
+  @include tablet {
+    background-color: transparent;
+  }
+}
+
+.select-panel {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 11;
+  padding: 16px 8px calc(16px + env(safe-area-inset-bottom));
+  border-radius: $radius-16 $radius-16 0 0;
+  background-color: $color-surface;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 0 auto 12px;
+    border-radius: $radius-pill;
+    background-color: $color-border;
+  }
+
+  @include tablet {
+    position: absolute;
+    inset: calc(100% + 8px) 0 auto;
+    min-width: 200px;
+    padding: 4px;
+    border: 1px solid $color-border;
+    border-radius: $radius-12;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.select-title {
+  padding: 0 12px 8px;
+  color: $color-text-muted;
+  font-size: $font-size-13;
+  font-weight: $font-weight-semibold;
+  text-transform: uppercase;
+
+  @include tablet {
+    display: none;
+  }
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: $radius-8;
+  font-size: $font-size-15;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+
+  @include tablet {
+    min-height: 44px;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $color-background;
+    }
+  }
+
+  &[aria-selected="true"] {
+    background-color: $color-accent-light;
+    color: $color-accent-dark;
+  }
+}
+
+.select-trigger:focus-visible + .select-popup .select-option--active {
+  outline: $focus-ring;
+  outline: -2px;
+}
+
+.select-option:not([aria-selected="true"]) .select-check {
+  visibility: hidden;
+}
+
+.select-count {
+  margin-left: auto;
+  color: $color-text-muted;
+  font-size: $font-size-13;
+}
+
+.select-option--new {
+  position: relative;
+  margin-top: 17px;
+  color: $color-accent;
+  font-weight: $font-weight-semibold;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -9px 8px auto;
+    border-top: 1px solid $color-border-subtle;
+  }
+}
+
+.select-panel--up {
+  @include tablet {
+    inset: auto 0 calc(100% + 8px);
+  }
+}
