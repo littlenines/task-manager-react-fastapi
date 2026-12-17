@@ -5,8 +5,8 @@
   bottom: 0;
   left: 0;
   right: 0;
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: 1fr auto;
   gap: 10px;
   padding: 13px 20px calc(#{$add-bar-padding} + env(safe-area-inset-bottom));
   border-top: 1px solid $color-border;
@@ -20,4 +20,12 @@
 .add-bar-mobile-button {
   width: $control-width;
   height: $control-height;
+}
+
+.add-bar-mobile-project {
+  grid-column: 1 / -1;
+
+  > * {
+    width: 100%;
+  }
 }

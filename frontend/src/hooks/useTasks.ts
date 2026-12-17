@@ -6,6 +6,8 @@ import type { Task } from "@/types/task"
 const useTasks = () => {
   const [tasks, setTasks] = useState<Task[]>([])
   const [title, setTitle] = useState("")
+  const [newTaskProject, setNewTaskProject] = useState("Learning")
+  const [isNewProject, setIsNewProject] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
 
@@ -37,12 +39,25 @@ const useTasks = () => {
     event.preventDefault()
 
     const trimmedTitle = title.trim()
+    const trimmedProject = newTaskProject.trim()
 
-    if (!trimmedTitle) return
+    if (!trimmedTitle || !trimmedProject) return
 
-    const newTask = await createTask({ title: trimmedTitle })
+    const newTask = await createTask({ title: trimmedTitle, project: trimmedProject })
     setTasks((current) => [newTask, ...current])
     setTitle("")
+    setNewTaskProject(trimmedProject)
+    setIsNewProject(false)
+  }
+
+  const startNewProject = () => {
+    setNewTaskProject("")
+    setIsNewProject(true)
+  }
+
+  const cancelNewProject = () => {
+    setNewTaskProject("Learning")
+    setIsNewProject(false)
   }
 
   const handleTask = (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value)
@@ -80,7 +95,22 @@ const useTasks = () => {
     }
   }
 
-  return { tasks, error, isLoading, title, handleTask, handleSubmit, toggleTask, onRename, onDelete }
+  return {
+    tasks,
+    error,
+    isLoading,
+    title,
+    handleTask,
+    handleSubmit,
+    newTaskProject,
+    setNewTaskProject,
+    isNewProject,
+    startNewProject,
+    cancelNewProject,
+    toggleTask,
+    onRename,
+    onDelete,
+  }
 }
 
 export default useTasks
