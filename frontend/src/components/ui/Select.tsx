@@ -74,7 +74,7 @@ const Select = ({ label, options, value, variant, onChange, onNew, ...props }: S
     [styles["select-option"], index === activeIndex && styles["select-option--active"]].filter(Boolean).join(" ")
 
   return (
-    <div ref={selectRef} className={styles.select}>
+    <div ref={selectRef} className={styles.select} data-testid="select">
       <button
         type="button"
         role="combobox"
@@ -94,7 +94,7 @@ const Select = ({ label, options, value, variant, onChange, onNew, ...props }: S
       </button>
 
       {isOpen && (
-        <div className={styles["select-popup"]} onMouseDown={(event) => event.preventDefault()}>
+        <div className={styles["select-popup"]} data-testid="popup" onMouseDown={(event) => event.preventDefault()}>
           <div className={styles["select-backdrop"]} onClick={close} />
           <div className={[styles["select-panel"], opensUp && styles["select-panel--up"]].filter(Boolean).join(" ")}>
             <p className={styles["select-title"]} aria-hidden="true">

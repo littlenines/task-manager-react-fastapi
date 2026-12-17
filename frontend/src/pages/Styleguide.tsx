@@ -195,7 +195,7 @@ export default function Styleguide() {
           />
           <Select
             variant="pill"
-            label="Disabled"
+            label="Pill"
             options={[
               { name: "Learning", count: 3 },
               { name: "Work", count: 2 },
