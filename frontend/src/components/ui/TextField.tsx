@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react"
 import { useId } from "react"
 import FieldMessage from "./FieldMessage"
+import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/TextField.module.scss"
 
 type OmittedInputProps = "id" | "className" | "aria-label" | "aria-invalid" | "aria-describedby"
@@ -28,8 +29,8 @@ const TextField = ({
   
   const describedBy = error ? errorId : hint ? hintId : undefined
 
-  const fieldClasses = [styles["text-field"], fullWidth && styles["text-field--full"]].filter(Boolean).join(" ")
-  const inputClasses = [styles["text-field-input"], error && styles["text-field-input--error"],].filter(Boolean).join(" ")
+  const fieldClasses = classNames(styles["text-field"], fullWidth && styles["text-field--full"])
+  const inputClasses = classNames(styles["text-field-input"], error && styles["text-field-input--error"])
 
   return (
     <div className={fieldClasses}>

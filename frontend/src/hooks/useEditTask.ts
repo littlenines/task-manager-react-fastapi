@@ -1,26 +1,34 @@
 import { useState, useRef, type SubmitEvent, type ChangeEvent, type KeyboardEvent, type MouseEvent } from "react"
 import type { Task } from "@/types/task"
+import { matchProject } from "@/utils/tasks"
+import useProjectDraft from "./useProjectDraft"
 
 type EditTaskProps = {
   id: number
   title: string
   project: string
+  projects: { name: string; count: number }[]
   onEdit: (id: number, changes: Partial<Task>) => void
 }
 
-const useEditTask = ({ id, title, project, onEdit }: EditTaskProps) => {
+const useEditTask = ({ id, title, project, projects, onEdit }: EditTaskProps) => {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(title)
-  const [draftProject, setDraftProject] = useState(project)
-  const [isNewProject, setIsNewProject] = useState(false)
+  const {
+    project: draftProject,
+    setProject: setDraftProject,
+    isNew: isNewProject,
+    startNew: startNewProject,
+    cancelNew: cancelNewProject,
+    reset: resetDraftProject,
+  } = useProjectDraft(project)
 
   const editButtonRef = useRef<HTMLButtonElement>(null)
 
   const startEditing = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault()
     setDraft(title)
-    setDraftProject(project)
-    setIsNewProject(false)
+    resetDraftProject(project)
     setIsEditing(true)
   }
 
@@ -32,7 +40,7 @@ const useEditTask = ({ id, title, project, onEdit }: EditTaskProps) => {
   const saveEdit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
     const newTitle = draft.trim()
-    const newProject = draftProject.trim()
+    const newProject = matchProject(projects, draftProject)
 
     const changes: Partial<Task> = {}
     if (newTitle && newTitle !== title) changes.title = newTitle
@@ -40,16 +48,6 @@ const useEditTask = ({ id, title, project, onEdit }: EditTaskProps) => {
 
     if (changes.title || changes.project) onEdit(id, changes)
     stopEditing()
-  }
-
-  const startNewProject = () => {
-    setDraftProject("")
-    setIsNewProject(true)
-  }
-
-  const cancelNewProject = () => {
-    setDraftProject(project)
-    setIsNewProject(false)
   }
 
   const handleRename = (event: ChangeEvent<HTMLInputElement>) => setDraft(event.target.value)

@@ -1,3 +1,4 @@
+import { Navigate } from "react-router"
 import AppShell from "@/components/AppShell"
 import MobileHeader from "@/components/layout/MobileHeader"
 import TopSection from "@/components/sections/TopSection"
@@ -5,12 +6,14 @@ import AddBarDesktop from "@/components/sections/AddBarDesktop"
 import AddBarMobile from "@/components/sections/AddBarMobile"
 import TasksList from "@/components/sections/TasksList"
 import useTasks from "@/hooks/useTasks"
+import { useFilters } from "@/hooks/useFilters"
 import useVisibleTasks from "@/hooks/useVisibleTasks"
 
 const Tasks = () => {
   const {
     tasks,
     error,
+    isLoading,
     title,
     handleTask,
     handleSubmit,
@@ -25,6 +28,9 @@ const Tasks = () => {
   } = useTasks()
 
   const { project, segments, visibleTasks, projects, openCount } = useVisibleTasks(tasks)
+  const { linkTo } = useFilters()
+
+  const isProjectGone = !isLoading && !error && project && !projects.some(({ name }) => name === project)
 
   return (
     <AppShell
@@ -32,6 +38,7 @@ const Tasks = () => {
       projects={projects}
       allCount={tasks.length}
     >
+      {isProjectGone && <Navigate to={linkTo("project")} replace />}
       <TopSection segments={segments} openedCount={openCount} project={project} />
       <AddBarDesktop
         title={title}

@@ -27,27 +27,32 @@ const AddBarMobile = ({
   setNewTaskProject,
   startNewProject,
   cancelNewProject,
-}: AddBarProps) => (
-  <form onSubmit={onSubmit} className={styles["add-bar-mobile"]}>
-    <div className={styles["add-bar-mobile-project"]}>
-      <ProjectField
-        value={newTaskProject}
-        projects={projects}
-        isNew={isNewProject}
-        onChange={setNewTaskProject}
-        onNew={startNewProject}
-        onCancel={cancelNewProject}
+}: AddBarProps) => {
+  const isAddDisabled = !newTaskProject.trim()
+
+  return (
+    <form onSubmit={onSubmit} className={styles["add-bar-mobile"]}>
+      <div className={styles["add-bar-mobile-project"]}>
+        <ProjectField
+          value={newTaskProject}
+          projects={projects}
+          isNew={isNewProject}
+          onChange={setNewTaskProject}
+          onNew={startNewProject}
+          onCancel={cancelNewProject}
+        />
+      </div>
+      <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
+      <IconButton
+        label="Add task"
+        variant="primary"
+        icon={<PlusIcon size={22} strokeWidth={2.5} />}
+        type="submit"
+        disabled={isAddDisabled}
+        className={styles["add-bar-mobile-button"]}
       />
-    </div>
-    <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
-    <IconButton
-      label="Add task"
-      variant="primary"
-      icon={<PlusIcon size={22} strokeWidth={2.5} />}
-      type="submit"
-      className={styles["add-bar-mobile-button"]}
-    />
-  </form>
-)
+    </form>
+  )
+}
 
 export default AddBarMobile

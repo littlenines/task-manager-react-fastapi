@@ -16,19 +16,35 @@ type AddBarProps = {
   cancelNewProject: () => void
 }
 
-const AddBarDesktop = ({ title, onTitleChange, onSubmit, newTaskProject, projects, isNewProject, setNewTaskProject, startNewProject, cancelNewProject }: AddBarProps) => (
-  <form onSubmit={onSubmit} className={styles["add-bar-desktop"]}>
-    <ProjectField
-      value={newTaskProject}
-      projects={projects}
-      isNew={isNewProject}
-      onChange={setNewTaskProject}
-      onNew={startNewProject}
-      onCancel={cancelNewProject}
-    />
-    <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
-    <Button type="submit">Add task</Button>
-  </form>
-)
+const AddBarDesktop = ({
+  title,
+  onTitleChange,
+  onSubmit,
+  newTaskProject,
+  projects,
+  isNewProject,
+  setNewTaskProject,
+  startNewProject,
+  cancelNewProject,
+}: AddBarProps) => {
+  const isAddDisabled = !newTaskProject.trim()
+
+  return (
+    <form onSubmit={onSubmit} className={styles["add-bar-desktop"]}>
+      <ProjectField
+        value={newTaskProject}
+        projects={projects}
+        isNew={isNewProject}
+        onChange={setNewTaskProject}
+        onNew={startNewProject}
+        onCancel={cancelNewProject}
+      />
+      <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
+      <Button type="submit" disabled={isAddDisabled}>
+        Add task
+      </Button>
+    </form>
+  )
+}
 
 export default AddBarDesktop

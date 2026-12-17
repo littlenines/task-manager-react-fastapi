@@ -34,13 +34,20 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
     saveEdit,
     handleRename,
     handleRenameStop,
-  } = useEditTask({ id, title, project, onEdit })
+  } = useEditTask({ id, title, project, projects, onEdit })
 
   const formId = `edit-task-${id}`
 
+  const editLabel = isEditing ? "Save task" : "Edit task"
+  const editIcon = isEditing ? <CheckIcon /> : <PencilIcon />
+  const handleEditClick = isEditing ? undefined : startEditing
+
+  const handleToggle = () => onToggle(id)
+  const handleDelete = () => onDelete(id)
+
   return (
     <li>
-      <Checkbox checked={done} onChange={() => onToggle(id)} label={title} hideLabel={isEditing} className={styles["tasks-list-check"]} />
+      <Checkbox checked={done} onChange={handleToggle} label={title} hideLabel={isEditing} className={styles["tasks-list-check"]} />
       {isEditing ? (
         <form id={formId} onSubmit={saveEdit} className={styles["tasks-list-edit-form"]}>
           <TextField label="Task title" hideLabel value={draft} onChange={handleRename} onKeyDown={handleRenameStop} autoFocus fullWidth />
@@ -65,18 +72,18 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
         </>
       )}
       <IconButton
-        label={isEditing ? "Save task" : "Edit task"}
+        label={editLabel}
         ref={editButtonRef}
         type="submit"
         form={formId}
-        onClick={isEditing ? undefined : startEditing}
+        onClick={handleEditClick}
         className={styles["tasks-list-edit"]}
-        icon={isEditing ? <CheckIcon /> : <PencilIcon />}
+        icon={editIcon}
       />
       <IconButton
         label="Delete task"
         variant="danger"
-        onClick={() => onDelete(id)}
+        onClick={handleDelete}
         className={styles["tasks-list-delete"]}
         icon={<TrashIcon />}
       />

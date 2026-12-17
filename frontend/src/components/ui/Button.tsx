@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react"
 import Loader from "./Loader"
+import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Button.module.scss"
 
 type ButtonProps = ComponentProps<"button"> & {
@@ -16,7 +17,7 @@ const Button = ({
   className,
   ...props
 }: ButtonProps) => {
-  const classes = [styles.button, styles[`variant-${variant}`], className].filter(Boolean).join(" ")
+  const classes = classNames(styles.button, styles[`variant-${variant}`], className)
 
   return (
     <button

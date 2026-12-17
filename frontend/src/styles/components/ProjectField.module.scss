@@ -1,0 +1,20 @@
+@use "abstracts" as *;
+
+.project-field {
+  position: relative;
+
+  input {
+    padding-right: 48px;
+  }
+}
+
+.project-field-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+
+  @include tablet {
+    top: 2px;
+    right: 2px;
+  }
+}

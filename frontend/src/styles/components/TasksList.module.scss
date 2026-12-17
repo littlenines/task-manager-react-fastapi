@@ -94,12 +94,9 @@
 }
 
 .tasks-list-edit-form {
-  grid-area: title;
-}
-
-.tasks-list-edit-form {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 8px;
   grid-area: title-start / title-start / pill-end / title-end;
 

@@ -2,14 +2,33 @@ import { useEffect, useState, type SubmitEvent, type ChangeEvent } from "react"
 import axios from "axios"
 import { getTasks, updateTask, deleteTask, createTask } from "@/api/tasks"
 import type { Task } from "@/types/task"
+import { DEFAULT_PROJECT, getProjects, matchProject } from "@/utils/tasks"
+import { useFilters } from "./useFilters"
+import useProjectDraft from "./useProjectDraft"
 
 const useTasks = () => {
+  const { project: filter } = useFilters()
+  const defaultProject = filter ?? DEFAULT_PROJECT
+
   const [tasks, setTasks] = useState<Task[]>([])
   const [title, setTitle] = useState("")
-  const [newTaskProject, setNewTaskProject] = useState("Learning")
-  const [isNewProject, setIsNewProject] = useState(false)
+  const [lastFilter, setLastFilter] = useState(filter)
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
+
+  const {
+    project: newTaskProject,
+    setProject: setNewTaskProject,
+    isNew: isNewProject,
+    startNew: startNewProject,
+    cancelNew: cancelNewProject,
+    reset: resetNewTaskProject,
+  } = useProjectDraft(defaultProject)
+
+  if (filter !== lastFilter) {
+    setLastFilter(filter)
+    resetNewTaskProject(defaultProject)
+  }
 
   useEffect(() => {
     const controller = new AbortController()
@@ -39,25 +58,14 @@ const useTasks = () => {
     event.preventDefault()
 
     const trimmedTitle = title.trim()
-    const trimmedProject = newTaskProject.trim()
+    const taskProject = matchProject(getProjects(tasks), newTaskProject)
 
-    if (!trimmedTitle || !trimmedProject) return
+    if (!trimmedTitle || !taskProject) return
 
-    const newTask = await createTask({ title: trimmedTitle, project: trimmedProject })
+    const newTask = await createTask({ title: trimmedTitle, project: taskProject })
     setTasks((current) => [newTask, ...current])
     setTitle("")
-    setNewTaskProject(trimmedProject)
-    setIsNewProject(false)
-  }
-
-  const startNewProject = () => {
-    setNewTaskProject("")
-    setIsNewProject(true)
-  }
-
-  const cancelNewProject = () => {
-    setNewTaskProject("Learning")
-    setIsNewProject(false)
+    resetNewTaskProject(taskProject)
   }
 
   const handleTask = (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value)

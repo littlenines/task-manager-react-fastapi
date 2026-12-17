@@ -1,5 +1,6 @@
-import { useId, useState, useRef, type KeyboardEvent, type ComponentProps } from "react"
+import { useId, useState, useRef, type KeyboardEvent, type MouseEvent, type ComponentProps } from "react"
 import { CheckIcon, ChevronDownIcon, PlusIcon } from "../icons"
+import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Select.module.scss"
 
 type OmittedButtonProps = "value" | "onChange" | "onClick" | "onKeyDown" | "onBlur" | "className" | "type" | "role" | "children"
@@ -70,8 +71,24 @@ const Select = ({ label, options, value, variant, onChange, onNew, ...props }: S
     }
   }
 
-  const optionClass = (index: number) =>
-    [styles["select-option"], index === activeIndex && styles["select-option--active"]].filter(Boolean).join(" ")
+  const optionClass = (index: number) => classNames(styles["select-option"], index === activeIndex && styles["select-option--active"])
+
+  const optionId = (index: number) => `${id}-${index}`
+  const listId = `${id}-list`
+
+  const triggerClass = classNames(styles["select-trigger"], variant && styles[`select-trigger--${variant}`])
+  const panelClass = classNames(styles["select-panel"], opensUp && styles["select-panel--up"])
+  const newOptionClass = classNames(optionClass(newIndex), styles["select-option--new"])
+
+  const controlsId = isOpen ? listId : undefined
+  const activeOptionId = isOpen ? optionId(activeIndex) : undefined
+  const newOptionId = optionId(newIndex)
+
+  const handleTriggerClick = isOpen ? close : open
+
+  const keepFocus = (event: MouseEvent<HTMLDivElement>) => event.preventDefault()
+
+  const handleOptionClick = (event: MouseEvent<HTMLLIElement>) => pick(Number(event.currentTarget.dataset.index))
 
   return (
     <div ref={selectRef} className={styles.select} data-testid="select">
@@ -81,10 +98,10 @@ const Select = ({ label, options, value, variant, onChange, onNew, ...props }: S
         aria-label={label}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-controls={isOpen ? `${id}-list` : undefined}
-        aria-activedescendant={isOpen ? `${id}-${activeIndex}` : undefined}
-        className={[styles["select-trigger"], variant ? styles[`select-trigger--${variant}`] : undefined].filter(Boolean).join(" ")}
-        onClick={isOpen ? close : open}
+        aria-controls={controlsId}
+        aria-activedescendant={activeOptionId}
+        className={triggerClass}
+        onClick={handleTriggerClick}
         onKeyDown={handleKeyDown}
         onBlur={close}
         {...props}
@@ -94,33 +111,41 @@ const Select = ({ label, options, value, variant, onChange, onNew, ...props }: S
       </button>
 
       {isOpen && (
-        <div className={styles["select-popup"]} data-testid="popup" onMouseDown={(event) => event.preventDefault()}>
+        <div className={styles["select-popup"]} data-testid="popup" onMouseDown={keepFocus}>
           <div className={styles["select-backdrop"]} onClick={close} />
-          <div className={[styles["select-panel"], opensUp && styles["select-panel--up"]].filter(Boolean).join(" ")}>
+          <div className={panelClass}>
             <p className={styles["select-title"]} aria-hidden="true">
               {label}
             </p>
-            <ul id={`${id}-list`} role="listbox" aria-label={label}>
-              {options.map(({ name, count }, index) => (
-                <li
-                  key={name}
-                  id={`${id}-${index}`}
-                  role="option"
-                  aria-selected={name === value}
-                  className={optionClass(index)}
-                  onClick={() => pick(index)}
-                >
-                  <CheckIcon size={16} className={styles["select-check"]} />
-                  {name}
-                  <span className={styles["select-count"]}>{count}</span>
-                </li>
-              ))}
+            <ul id={listId} role="listbox" aria-label={label}>
+              {options.map(({ name, count }, index) => {
+                const isSelected = name === value
+                const className = optionClass(index)
+                const elementId = optionId(index)
+
+                return (
+                  <li
+                    key={name}
+                    id={elementId}
+                    data-index={index}
+                    role="option"
+                    aria-selected={isSelected}
+                    className={className}
+                    onClick={handleOptionClick}
+                  >
+                    <CheckIcon size={16} className={styles["select-check"]} />
+                    {name}
+                    <span className={styles["select-count"]}>{count}</span>
+                  </li>
+                )
+              })}
               <li
-                id={`${id}-${newIndex}`}
+                id={newOptionId}
+                data-index={newIndex}
                 role="option"
                 aria-selected={false}
-                className={`${optionClass(newIndex)} ${styles["select-option--new"]}`}
-                onClick={() => pick(newIndex)}
+                className={newOptionClass}
+                onClick={handleOptionClick}
               >
                 <PlusIcon size={16} />
                 New project…

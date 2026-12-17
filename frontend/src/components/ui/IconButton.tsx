@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react"
+import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Icon-button.module.scss"
 
 type IconButtonProps = Omit<ComponentProps<"button">, "children" | "aria-label"> & {
@@ -15,9 +16,7 @@ const IconButton = ({
   className,
   ...props
 }: IconButtonProps) => {
-  const classes = [styles["icon-button"], styles[`icon-button--${variant}`], className]
-    .filter(Boolean)
-    .join(" ")
+  const classes = classNames(styles["icon-button"], styles[`icon-button--${variant}`], className)
 
   return (
     <button type={type} aria-label={label} className={classes} {...props}>

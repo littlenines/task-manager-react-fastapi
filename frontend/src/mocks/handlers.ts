@@ -10,9 +10,9 @@ export const handlers = [
   http.get("*/tasks", () => HttpResponse.json(sampleTasks)),
 
   http.post("*/tasks", async ({ request }) => {
-    const body = (await request.json()) as { title: string }
+    const body = (await request.json()) as { title: string; project: string }
     return HttpResponse.json(
-      { id: 3, title: body.title, project: "Learning", due: null, done: false },
+      { id: 3, title: body.title, project: body.project, due: null, done: false },
       { status: 201 },
     )
   }),

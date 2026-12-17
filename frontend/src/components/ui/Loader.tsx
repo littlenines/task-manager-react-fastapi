@@ -1,3 +1,4 @@
+import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Loader.module.scss"
 
 type LoaderProps = {
@@ -5,7 +6,9 @@ type LoaderProps = {
 }
 
 const Loader = ({ className = "" }: LoaderProps) => {
-  return <span className={[styles.loader, className].filter(Boolean).join(" ")} />
+  const classes = classNames(styles.loader, className)
+
+  return <span className={classes} />
 }
 
 export default Loader
