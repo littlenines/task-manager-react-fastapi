@@ -1,0 +1,70 @@
+@use "abstracts" as *;
+
+.base-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  h6 {
+    display: none;
+    font-size: $font-size-22;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 8px;
+    color: $color-text-muted;
+    font-size: $font-size-15;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: $font-size-16;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  @include desktop {
+    max-width: $form-card-width;
+    padding: 32px;
+    border: 1px solid $color-border;
+    border-radius: $radius-16;
+    background-color: $color-surface;
+
+    h6 {
+      display: block;
+    }
+
+    p {
+      display: block;
+      margin-top: 0;
+      padding-top: 0;
+      font-size: $font-size-14;
+      text-align: center;
+
+      a {
+        display: inline;
+        font-size: inherit;
+        font-weight: inherit;
+      }
+    }
+  }
+
+  @include hd {
+    max-width: 460px;
+  }
+
+  @include qhd {
+    max-width: 480px;
+
+    h6 {
+      font-size: $font-size-24;
+    }
+  }
+}

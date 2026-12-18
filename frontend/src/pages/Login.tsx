@@ -1,10 +1,20 @@
-import MobileLogin from "@/components/sections/MobileLogin"
+import type { SubmitEvent } from "react"
+import AuthHeader from "@/components/auth/AuthHeader"
+import AuthIntro from "@/components/auth/AuthIntro"
+import LoginForm from "@/components/forms/LoginForm"
 import styles from "@/styles/pages/Auth.module.scss"
 
 const Login = () => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => event.preventDefault()
+
   return (
     <main className={styles["auth-page"]}>
-      <MobileLogin/>
+      <AuthHeader title="Welcome back." description="Sign in to see your tasks." />
+      <AuthIntro
+        title="Small app, whole stack."
+        description="A task manager built to practise FastAPI routes, validation, a database and JWT auth, with a React front end on top."
+      />
+      <LoginForm onSubmit={handleSubmit} />
     </main>
   )
 }

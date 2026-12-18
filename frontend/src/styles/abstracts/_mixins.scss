@@ -6,8 +6,26 @@
   }
 }
 
+@mixin auth-columns {
+  @media (min-width: $breakpoint-auth-columns) {
+    @content;
+  }
+}
+
 @mixin desktop {
   @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin hd {
+  @media (min-width: $breakpoint-hd) {
+    @content;
+  }
+}
+
+@mixin qhd {
+  @media (min-width: $breakpoint-2k) {
     @content;
   }
 }

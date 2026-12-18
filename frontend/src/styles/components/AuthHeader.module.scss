@@ -1,0 +1,21 @@
+@use "abstracts" as *;
+
+.auth-header {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: $font-size-32;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    color: $color-text-muted;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}

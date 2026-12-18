@@ -1,0 +1,45 @@
+@use "abstracts" as *;
+
+.auth-intro {
+  display: none;
+  flex-direction: column;
+  gap: 20px;
+  max-width: $intro-width;
+
+  h1 {
+    font-size: $font-size-40;
+    font-weight: $font-weight-bold;
+    text-wrap: auto;
+  }
+
+  p {
+    font-size: $font-size-17;
+    color: $color-text-muted;
+  }
+
+  @include desktop {
+    display: flex;
+  }
+
+  @include hd {
+    h1 {
+      font-size: $font-size-52;
+    }
+
+    p {
+      font-size: $font-size-19;
+    }
+  }
+
+  @include qhd {
+    max-width: 560px;
+
+    h1 {
+      font-size: $font-size-60;
+    }
+
+    p {
+      font-size: $font-size-21;
+    }
+  }
+}
