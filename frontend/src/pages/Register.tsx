@@ -1,0 +1,21 @@
+import type { SubmitEvent } from "react"
+import AuthHeader from "@/components/auth/AuthHeader"
+import AuthIntro from "@/components/auth/AuthIntro"
+import RegisterForm from "@/components/forms/RegisterForm"
+import styles from "@/styles/pages/Auth.module.scss"
+
+const Register = () => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => event.preventDefault()
+  return (
+    <main className={styles["auth-page"]}>
+      <AuthHeader title="Create your account." description="Takes a minute." />
+      <AuthIntro
+        title="Create your account."
+        description="Free, and it takes a minute."
+      />
+      <RegisterForm onSubmit={handleSubmit} />
+    </main>
+  )
+}
+
+export default Register
