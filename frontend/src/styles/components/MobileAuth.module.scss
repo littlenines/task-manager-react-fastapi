@@ -1,0 +1,55 @@
+@use "abstracts" as *;
+
+.auth-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+  @media (min-width: $breakpoint-auth-columns) {
+    display: none;
+  }
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: $font-size-20;
+  font-weight: $font-weight-bold;
+}
+
+.auth-header {
+  h1 {
+    margin-bottom: 8px;
+    font-size: $font-size-32;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    color: $color-text-muted;
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-footer {
+  margin-top: auto;
+  text-align: center;
+
+  p {
+    color: $color-text-muted;
+    font-size: $font-size-15;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: $font-weight-semibold;
+  }
+}

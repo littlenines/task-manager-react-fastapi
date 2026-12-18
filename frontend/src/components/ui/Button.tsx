@@ -5,6 +5,7 @@ import styles from "@/styles/components/Button.module.scss"
 
 type ButtonProps = ComponentProps<"button"> & {
   isLoading?: boolean
+  fullWidth?: boolean
   variant?: "primary" | "quiet" | "link"
 }
 
@@ -13,11 +14,12 @@ const Button = ({
   variant = "primary",
   type = "button",
   isLoading = false,
+  fullWidth = false,
   disabled = false,
   className,
   ...props
 }: ButtonProps) => {
-  const classes = classNames(styles.button, styles[`variant-${variant}`], className)
+  const classes = classNames(styles.button, styles[`variant-${variant}`], fullWidth && styles["full-width"], className)
 
   return (
     <button
