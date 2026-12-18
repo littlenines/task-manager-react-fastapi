@@ -7,13 +7,15 @@ type EditTaskProps = {
   id: number
   title: string
   project: string
+  due: string | null
   projects: { name: string; count: number }[]
   onEdit: (id: number, changes: Partial<Task>) => void
 }
 
-const useEditTask = ({ id, title, project, projects, onEdit }: EditTaskProps) => {
+const useEditTask = ({ id, title, project, due, projects, onEdit }: EditTaskProps) => {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(title)
+  const [draftDue, setDraftDue] = useState(due)
   const {
     project: draftProject,
     setProject: setDraftProject,
@@ -28,6 +30,7 @@ const useEditTask = ({ id, title, project, projects, onEdit }: EditTaskProps) =>
   const startEditing = (event: MouseEvent<HTMLButtonElement>) => {
     event.preventDefault()
     setDraft(title)
+    setDraftDue(due)
     resetDraftProject(project)
     setIsEditing(true)
   }
@@ -45,8 +48,9 @@ const useEditTask = ({ id, title, project, projects, onEdit }: EditTaskProps) =>
     const changes: Partial<Task> = {}
     if (newTitle && newTitle !== title) changes.title = newTitle
     if (newProject && newProject !== project) changes.project = newProject
+    if (draftDue !== due) changes.due = draftDue
 
-    if (changes.title || changes.project) onEdit(id, changes)
+    if (Object.keys(changes).length) onEdit(id, changes)
     stopEditing()
   }
 
@@ -64,6 +68,8 @@ const useEditTask = ({ id, title, project, projects, onEdit }: EditTaskProps) =>
     isNewProject,
     startNewProject,
     cancelNewProject,
+    draftDue,
+    setDraftDue,
     editButtonRef,
     startEditing,
     saveEdit,

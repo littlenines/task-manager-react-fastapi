@@ -2,10 +2,13 @@ import Checkbox from "../ui/Checkbox"
 import TextField from "../ui/TextField"
 import Pill from "../ui/Pill"
 import IconButton from "../ui/IconButton"
+import DateField from "../ui/DateField"
 import ProjectField from "./ProjectField"
 import { TrashIcon, PencilIcon, CheckIcon } from "../icons"
 import useEditTask from "@/hooks/useEditTask"
 import type { Task } from "@/types/task"
+import { classNames } from "@/utils/classNames"
+import { formatDue, getToday, isPast } from "@/utils/dates"
 import styles from "@/styles/components/TasksList.module.scss"
 
 type TaskRowProps = {
@@ -21,6 +24,12 @@ type TaskRowProps = {
 }
 
 const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, onDelete }: TaskRowProps) => {
+  const today = getToday()
+  const dueDate = due && formatDue(due, today)
+  const isOverdue = !!due && !done && isPast(due, today)
+  const dueLabel = isOverdue ? `Overdue · ${dueDate}` : dueDate
+  const dueClass = classNames(styles["tasks-list-date"], isOverdue && styles["tasks-list-date--overdue"])
+
   const {
     isEditing,
     draft,
@@ -29,12 +38,14 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
     isNewProject,
     startNewProject,
     cancelNewProject,
+    draftDue,
+    setDraftDue,
     editButtonRef,
     startEditing,
     saveEdit,
     handleRename,
     handleRenameStop,
-  } = useEditTask({ id, title, project, projects, onEdit })
+  } = useEditTask({ id, title, project, due, projects, onEdit })
 
   const formId = `edit-task-${id}`
 
@@ -59,13 +70,14 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
             onNew={startNewProject}
             onCancel={cancelNewProject}
           />
+          <DateField value={draftDue} onChange={setDraftDue} />
         </form>
       ) : (
         <>
           <Pill className={styles["tasks-list-pill"]}>{project}</Pill>
-          {due && (
-            <time dateTime={due} className={styles["tasks-list-date"]}>
-              {due}
+          {dueDate && (
+            <time dateTime={due} className={dueClass}>
+              {dueLabel}
             </time>
           )}
           {import.meta.env.DEV && <span className={styles["tasks-list-id"]}>#{id}</span>}

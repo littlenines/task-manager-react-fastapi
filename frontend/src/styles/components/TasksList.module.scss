@@ -21,8 +21,15 @@
       border-bottom: 0;
     }
 
-    @include tablet {
-      grid-template-columns: auto 1fr auto 80px 32px;
+    @media (max-width: 359px) {
+      grid-template-areas:
+        "check title title edit delete"
+        "check pill pill edit delete"
+        "check date date edit delete";
+    }
+
+    @include desktop {
+      grid-template-columns: auto 1fr auto minmax(84px, auto) 32px;
       grid-template-areas: "check title pill date id edit delete";
       column-gap: 16px;
       padding: 6px 8px 6px 20px;
@@ -59,6 +66,7 @@
 
 .tasks-list-pill {
   grid-area: pill;
+  justify-self: start;
 }
 
 .tasks-list-date {
@@ -66,10 +74,17 @@
   color: $color-text-muted;
   font-size: $font-size-13;
   font-weight: $font-weight-medium;
+  overflow-wrap: normal;
 
-  @include tablet {
+  @include desktop {
     text-align: right;
+    white-space: nowrap;
   }
+}
+
+.tasks-list-date--overdue {
+  color: $color-danger;
+  font-weight: $font-weight-semibold;
 }
 
 .tasks-list-id {
@@ -80,7 +95,7 @@
   font-size: $font-size-12;
   font-weight: $font-weight-medium;
 
-  @include tablet {
+  @include desktop {
     display: block;
   }
 }
@@ -100,11 +115,8 @@
   gap: 8px;
   grid-area: title-start / title-start / pill-end / title-end;
 
-  @include tablet {
-    grid-area: title-start / title-start / title-end / id-end;
-  }
-
   @include desktop {
-    grid-template-columns: 1fr auto;
+    grid-area: title-start / title-start / title-end / id-end;
+    grid-template-columns: 1fr auto auto;
   }
 }

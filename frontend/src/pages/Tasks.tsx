@@ -22,6 +22,8 @@ const Tasks = () => {
     isNewProject,
     startNewProject,
     cancelNewProject,
+    newTaskDue,
+    setNewTaskDue,
     toggleTask,
     changeTask,
     onDelete,
@@ -50,6 +52,8 @@ const Tasks = () => {
         setNewTaskProject={setNewTaskProject}
         startNewProject={startNewProject}
         cancelNewProject={cancelNewProject}
+        newTaskDue={newTaskDue}
+        setNewTaskDue={setNewTaskDue}
       />
       {error ? (
         <p role="alert">{error}</p>
@@ -66,6 +70,8 @@ const Tasks = () => {
         setNewTaskProject={setNewTaskProject}
         startNewProject={startNewProject}
         cancelNewProject={cancelNewProject}
+        newTaskDue={newTaskDue}
+        setNewTaskDue={setNewTaskDue}
       />
     </AppShell>
   )

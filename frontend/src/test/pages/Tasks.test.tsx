@@ -1,18 +1,10 @@
 import { describe, expect, it } from "vitest"
-import { render, screen, within } from "@testing-library/react"
+import { screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { MemoryRouter } from "react-router"
 import { http, HttpResponse } from "msw"
 import { server } from "@/mocks/server"
 import { sampleTasks } from "@/mocks/handlers"
-import Tasks from "@/pages/Tasks"
-
-const renderPage = (url = "/tasks") =>
-  render(
-    <MemoryRouter initialEntries={[url]}>
-      <Tasks />
-    </MemoryRouter>,
-  )
+import { getAddBar, renderPage } from "./helpers"
 
 describe("Tasks page", () => {
   it("shows the tasks from the API", async () => {
@@ -204,8 +196,6 @@ describe("Tasks page", () => {
     expect(await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
   })
 })
-
-const getAddBar = () => within(screen.getAllByRole("button", { name: "Add task" })[0].closest("form")!)
 
 describe("Choosing a project", () => {
   it("adds a task to the chosen project", async () => {

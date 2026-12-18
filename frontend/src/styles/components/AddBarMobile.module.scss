@@ -22,10 +22,13 @@
   height: $control-height;
 }
 
-.add-bar-mobile-project {
+.add-bar-mobile-details {
   grid-column: 1 / -1;
+  display: flex;
+  gap: 10px;
 
-  > * {
-    width: 100%;
+  > :first-child {
+    flex: 1;
+    min-width: 0;
   }
 }

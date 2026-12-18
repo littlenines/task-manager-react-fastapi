@@ -12,6 +12,7 @@ const useTasks = () => {
 
   const [tasks, setTasks] = useState<Task[]>([])
   const [title, setTitle] = useState("")
+  const [newTaskDue, setNewTaskDue] = useState<string | null>(null)
   const [lastFilter, setLastFilter] = useState(filter)
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState<boolean>(true)
@@ -62,9 +63,10 @@ const useTasks = () => {
 
     if (!trimmedTitle || !taskProject) return
 
-    const newTask = await createTask({ title: trimmedTitle, project: taskProject })
+    const newTask = await createTask({ title: trimmedTitle, project: taskProject, due: newTaskDue ?? undefined })
     setTasks((current) => [newTask, ...current])
     setTitle("")
+    setNewTaskDue(null)
     resetNewTaskProject(taskProject)
   }
 
@@ -113,6 +115,8 @@ const useTasks = () => {
     isNewProject,
     startNewProject,
     cancelNewProject,
+    newTaskDue,
+    setNewTaskDue,
     toggleTask,
     changeTask,
     onDelete,
