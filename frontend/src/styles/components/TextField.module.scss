@@ -17,6 +17,7 @@
 }
 
 .text-field-input {
+  flex: 1;
   background-color: $color-surface;
   color: $color-text;
   border: 1px solid $color-border-input;
@@ -44,6 +45,27 @@
     border-radius: $radius-10;
     font-size: $font-size-15;
   }
+}
+
+.text-field-input--action {
+  padding-right: 52px;
+
+  &::-ms-reveal {
+    display: none;
+  }
+}
+
+.text-field-control {
+  position: relative;
+  display: flex;
+}
+
+.text-field-action {
+  position: absolute;
+  inset-block: 0;
+  right: 4px;
+  display: flex;
+  align-items: center;
 }
 
 .text-field-input--error,

@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { useId } from "react"
 import FieldMessage from "./FieldMessage"
 import { classNames } from "@/utils/classNames"
@@ -12,38 +12,43 @@ type TextFieldProps = Omit<ComponentProps<"input">, OmittedInputProps> & {
   hint?: string
   error?: string
   fullWidth?: boolean
+  action?: ReactNode
 }
 
-const TextField = ({
-  label,
-  hideLabel = false,
-  hint,
-  error,
-  fullWidth = false,
-  ...props
-}: TextFieldProps) => {
+const TextField = ({ label, hideLabel = false, hint, error, fullWidth = false, action, ...props }: TextFieldProps) => {
   const fieldId = useId()
 
   const hintId = `${fieldId}-hint`
   const errorId = `${fieldId}-error`
-  
+
   const describedBy = error ? errorId : hint ? hintId : undefined
 
   const fieldClasses = classNames(styles["text-field"], fullWidth && styles["text-field--full"])
-  const inputClasses = classNames(styles["text-field-input"], error && styles["text-field-input--error"])
+  const inputClasses = classNames(
+    styles["text-field-input"],
+    !!action && styles["text-field-input--action"],
+    error && styles["text-field-input--error"],
+  )
 
   return (
     <div className={fieldClasses}>
-      {!hideLabel && <label htmlFor={fieldId} className={styles["text-field-label"]}>{label}</label>}
-      <input
-        id={fieldId}
-        type="text"
-        className={inputClasses}
-        aria-label={hideLabel ? label : undefined}
-        aria-invalid={!!error || undefined}
-        aria-describedby={describedBy}
-        {...props}
-      />
+      {!hideLabel && (
+        <label htmlFor={fieldId} className={styles["text-field-label"]}>
+          {label}
+        </label>
+      )}
+      <div className={styles["text-field-control"]}>
+        <input
+          id={fieldId}
+          type="text"
+          className={inputClasses}
+          aria-label={hideLabel ? label : undefined}
+          aria-invalid={!!error || undefined}
+          aria-describedby={describedBy}
+          {...props}
+        />
+        {action && <div className={styles["text-field-action"]}>{action}</div>}
+      </div>
       {error ? (
         <FieldMessage id={errorId} tone="error">{error}</FieldMessage>
       ) : (
