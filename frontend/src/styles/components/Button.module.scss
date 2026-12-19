@@ -84,6 +84,26 @@
   }
 }
 
+.variant-inverse {
+  color: $color-accent-light;
+  min-height: 44px;
+  min-width: 56px;
+
+  &:focus-visible {
+    outline-color: $color-accent-light;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: rgba($color-surface, 0.1);
+    }
+  }
+
+  &:active:not(:disabled) {
+    background-color: rgba($color-surface, 0.2);
+  }
+}
+
 .variant-link {
   min-width: 0;
   min-height: 44px;

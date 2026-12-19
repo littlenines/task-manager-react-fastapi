@@ -212,9 +212,9 @@ export default function Styleguide() {
       <section className="styleguide__section">
         <h2 className="styleguide__heading">Messages</h2>
         <div className="styleguide__row">
-          <Messages message="Can't reach the server. Check your connection." variant="danger" onEvent={() => {}} />
+          <Messages message="Can't reach the server. Check your connection." variant="danger" actionLabel="Retry" />
           <Messages message="Your session expired. Sign in again." variant="success" />
-          <Messages message="Task deleted" />
+          <Messages message="Task deleted" actionLabel="Undo" />
         </div>
       </section>
     </main>

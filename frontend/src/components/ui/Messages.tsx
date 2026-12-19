@@ -6,22 +6,25 @@ import styles from "@/styles/components/Messages.module.scss"
 type MessageProps = {
   message: string
   variant?: "info" | "danger" | "success"
-  onEvent?: () => void
+  role?: "alert"
+  actionLabel?: string
+  onAction?: () => void
 }
 
-const Messages = ({ message, variant = "info", onEvent }: MessageProps) => {
-  const isDanger = variant === "danger"
+const buttonVariants = { info: "inverse", danger: "danger", success: "quiet" } as const
+
+const Messages = ({ message, variant = "info", role, actionLabel, onAction }: MessageProps) => {
   const classes = classNames(styles.messages, styles[`messages--${variant}`])
 
   return (
-    <div role="alert" className={classes}>
+    <div role={role} className={classes}>
       <p>
-        {isDanger && <AlertCircleIcon className={styles["messages-icon"]} />}
+        {variant === "danger" && <AlertCircleIcon className={styles["messages-icon"]} />}
         {message}
       </p>
-      {isDanger && onEvent && (
-        <Button variant="danger" onClick={onEvent}>
-          Retry
+      {actionLabel && (
+        <Button variant={buttonVariants[variant]} onClick={onAction}>
+          {actionLabel}
         </Button>
       )}
     </div>

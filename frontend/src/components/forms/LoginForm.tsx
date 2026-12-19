@@ -21,7 +21,7 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       linkTo="/register"
       linkText="Create an account"
     >
-      {!!error && <Messages message={error} variant="danger" />}
+      {!!error && <Messages message={error} variant="danger" role="alert" />}
       <TextField label="Email" type="email" name="email" autoComplete="username" placeholder="you@example.com" />
       <PasswordField label="Password" name="password" autoComplete="current-password" placeholder="At least 8 characters" />
     </BaseForm>

@@ -6,7 +6,7 @@ import styles from "@/styles/components/Button.module.scss"
 type ButtonProps = ComponentProps<"button"> & {
   isLoading?: boolean
   fullWidth?: boolean
-  variant?: "primary" | "quiet" | "link" | "danger"
+  variant?: "primary" | "quiet" | "link" | "danger" | "inverse"
 }
 
 const Button = ({

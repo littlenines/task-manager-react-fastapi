@@ -58,7 +58,7 @@ const Tasks = () => {
         newTaskDue={newTaskDue}
         setNewTaskDue={setNewTaskDue}
       />
-      {error && <Messages message={error} variant="danger" onEvent={retry} />}
+      {error && <Messages message={error} variant="danger" role="alert" actionLabel="Retry" onAction={retry} />}
       {showList && <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />}
       <AddBarMobile
         title={title}
