@@ -9,6 +9,7 @@ import Chip from "@/components/ui/Chip"
 import SegmentedControl from "@/components/ui/SegmentedControl"
 import TextField from "@/components/ui/TextField"
 import Select from "@/components/ui/Select"
+import Messages from "@/components/ui/Messages"
 import {
   AlertCircleIcon,
   CalendarIcon,
@@ -205,6 +206,15 @@ export default function Styleguide() {
             onChange={setProject}
             onNew={() => console.log("show the project name field")}
           />
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Messages</h2>
+        <div className="styleguide__row">
+          <Messages message="Can't reach the server. Check your connection." variant="danger" onEvent={() => {}} />
+          <Messages message="Your session expired. Sign in again." variant="success" />
+          <Messages message="Task deleted" />
         </div>
       </section>
     </main>

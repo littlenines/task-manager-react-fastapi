@@ -8,6 +8,9 @@
 }
 
 .main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   min-width: 0;
   padding: 0px 20px;
   padding-bottom: calc($add-bar-height + env(safe-area-inset-bottom));
@@ -46,7 +49,6 @@
 
   @include tablet {
     display: flex;
-    margin-bottom: 20px;
   }
 }
 

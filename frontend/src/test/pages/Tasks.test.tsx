@@ -355,4 +355,14 @@ describe("Choosing a project", () => {
     expect(screen.getByText("Nothing here yet. Add a task.")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Work, 0 tasks" })).toHaveAttribute("aria-current", "true")
   })
+
+  it("loads the tasks after Retry", async () => {
+    server.use(http.get("*/tasks", () => HttpResponse.error(), {once: true}))
+
+    renderPage()
+    await userEvent.click(await screen.findByRole("button", {name: "Retry"}))
+
+    expect(await screen.findByRole("checkbox", {name: "Model a Task with Pydantic"})).toBeInTheDocument()
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+  })
 })

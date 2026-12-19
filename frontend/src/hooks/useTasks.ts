@@ -31,21 +31,32 @@ const useTasks = () => {
     resetNewTaskProject(defaultProject)
   }
 
-  useEffect(() => {
-    const controller = new AbortController()
-
-    getTasks(controller.signal)
-      .then((data) => setTasks(data))
+  const loadTasks = (signal?: AbortSignal) => {
+    getTasks(signal)
+      .then((data) => {
+        setTasks(data)
+        setError(null)
+      })
       .catch((error) => {
         if (axios.isCancel(error)) return
         setError(error.message)
       })
       .finally(() => {
-        if (!controller.signal.aborted) setIsLoading(false)
+        if (!signal?.aborted) setIsLoading(false)
       })
+  }
 
+  useEffect(() => {
+    const controller = new AbortController()
+    loadTasks(controller.signal)
     return () => controller.abort()
   }, [])
+
+  const retry = () => {
+    if (isLoading) return
+    setIsLoading(true)
+    loadTasks()
+  }
 
   const replaceTask = (id: number, changes: Partial<Task>) => {
     setTasks((current) => current.map((task) => (task.id === id ? { ...task, ...changes } : task)))
@@ -108,6 +119,7 @@ const useTasks = () => {
     error,
     isLoading,
     title,
+    retry,
     handleTask,
     handleSubmit,
     newTaskProject,

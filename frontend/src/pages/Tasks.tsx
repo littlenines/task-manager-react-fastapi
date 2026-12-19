@@ -5,6 +5,7 @@ import TopSection from "@/components/sections/TopSection"
 import AddBarDesktop from "@/components/sections/AddBarDesktop"
 import AddBarMobile from "@/components/sections/AddBarMobile"
 import TasksList from "@/components/sections/TasksList"
+import Messages from "@/components/ui/Messages"
 import useTasks from "@/hooks/useTasks"
 import { useFilters } from "@/hooks/useFilters"
 import useVisibleTasks from "@/hooks/useVisibleTasks"
@@ -15,6 +16,7 @@ const Tasks = () => {
     error,
     isLoading,
     title,
+    retry,
     handleTask,
     handleSubmit,
     newTaskProject,
@@ -33,6 +35,7 @@ const Tasks = () => {
   const { linkTo } = useFilters()
 
   const isProjectGone = !isLoading && !error && project && !projects.some(({ name }) => name === project)
+  const showList = !error || tasks.length > 0
 
   return (
     <AppShell
@@ -55,11 +58,8 @@ const Tasks = () => {
         newTaskDue={newTaskDue}
         setNewTaskDue={setNewTaskDue}
       />
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : (
-        <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />
-      )}
+      {error && <Messages message={error} variant="danger" onEvent={retry} />}
+      {showList && <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />}
       <AddBarMobile
         title={title}
         onTitleChange={handleTask}

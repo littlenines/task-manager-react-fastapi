@@ -56,13 +56,30 @@
   background-color: transparent;
   color: $color-text;
 
-  &:active {
+  &:active:not(:disabled) {
     color: $color-accent-dark;
   }
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background-color: $color-surface-sunken;
+    }
+  }
+}
+
+.variant-danger {
+  color: $color-danger;
+  min-height: 44px;
+  min-width: 56px;
+  text-wrap: nowrap;
+
+  &:active:not(:disabled) {
+    background-color: $color-danger-subtle-strong;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background-color: $color-danger-subtle;
     }
   }
 }
@@ -78,7 +95,7 @@
   text-underline-offset: 0.2em;
   border: 0;
 
-  &:active {
+  &:active:not(:disabled) {
     color: $color-accent-dark;
   }
 
