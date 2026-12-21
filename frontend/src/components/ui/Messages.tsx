@@ -3,9 +3,11 @@ import Button from "./Button"
 import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Messages.module.scss"
 
+export type MessageVariant = "info" | "danger" | "success"
+
 type MessageProps = {
   message: string
-  variant?: "info" | "danger" | "success"
+  variant?: MessageVariant
   role?: "alert"
   actionLabel?: string
   onAction?: () => void

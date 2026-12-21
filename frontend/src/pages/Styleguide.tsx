@@ -1,5 +1,6 @@
 import type { ComponentType } from "react"
 import { useState } from "react"
+import { useToast } from "@/context/ToastContext"
 import IconButton from "@/components/ui/IconButton"
 import Button from "@/components/ui/Button"
 import Logo from "@/components/ui/Logo"
@@ -53,6 +54,9 @@ const SEGMENTS = [
 
 export default function Styleguide() {
   const [project, setProject] = useState("Learning")
+
+  const showToast = useToast()
+  const showDeletedToast = () => showToast({ id: "delete", message: "Task deleted", onUndo: () => {} })
 
   return (
     <main className="styleguide">
@@ -215,6 +219,13 @@ export default function Styleguide() {
           <Messages message="Can't reach the server. Check your connection." variant="danger" actionLabel="Retry" />
           <Messages message="Your session expired. Sign in again." variant="success" />
           <Messages message="Task deleted" actionLabel="Undo" />
+        </div>
+      </section>
+
+      <section className="styleguide__section">
+        <h2 className="styleguide__heading">Toast</h2>
+        <div className="styleguide__row">
+          <Button onClick={showDeletedToast}>Show toast</Button>
         </div>
       </section>
     </main>

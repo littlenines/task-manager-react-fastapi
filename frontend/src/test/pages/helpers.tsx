@@ -1,11 +1,14 @@
 import { render, screen, within } from "@testing-library/react"
 import { MemoryRouter } from "react-router"
+import { ToastProvider } from "@/context/ToastContext"
 import Tasks from "@/pages/Tasks"
 
 export const renderPage = (url = "/tasks") =>
   render(
     <MemoryRouter initialEntries={[url]}>
-      <Tasks />
+      <ToastProvider>
+        <Tasks />
+      </ToastProvider>
     </MemoryRouter>,
   )
 

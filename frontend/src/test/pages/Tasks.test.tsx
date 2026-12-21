@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest"
-import { screen, within } from "@testing-library/react"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { act, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { http, HttpResponse } from "msw"
 import { server } from "@/mocks/server"
@@ -173,27 +173,81 @@ describe("Tasks page", () => {
 
     expect(screen.getAllByRole("button", { name: "Edit task" })[0]).toHaveFocus()
   })
+})
 
-  it("removes the task when deleted", async () => {
-    const user = userEvent.setup()
+describe("Deleting a task", () => {
+  const name = "Model a Task with Pydantic"
+
+  const deleteFirstTask = async () => {
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name })
     await user.click(screen.getAllByRole("button", { name: "Delete task" })[0])
+    return user
+  }
 
-    expect(screen.queryByRole("checkbox", { name: "Model a Task with Pydantic" })).not.toBeInTheDocument()
+  const waitForToastToExpire = () => act(() => vi.advanceTimersByTimeAsync(5000))
+
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
   })
 
-  it("puts the task back when deleting fails", async () => {
-    const user = userEvent.setup()
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it("sends the delete only when the toast expires", async () => {
+    let deletedId: unknown
+    server.use(
+      http.delete("*/tasks/:id", ({ params }) => {
+        deletedId = params.id
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+
+    await deleteFirstTask()
+
+    expect(screen.queryByRole("checkbox", { name })).not.toBeInTheDocument()
+    expect(screen.getByText("Task deleted")).toBeInTheDocument()
+    expect(deletedId).toBeUndefined()
+
+    await waitForToastToExpire()
+
+    await waitFor(() => expect(deletedId).toBe("1"))
+    expect(screen.queryByText("Task deleted")).not.toBeInTheDocument()
+    expect(screen.queryByRole("checkbox", { name })).not.toBeInTheDocument()
+  })
+
+  it("puts the task back in the same place on Undo and sends nothing", async () => {
+    let isSent = false
+    server.use(
+      http.delete("*/tasks/:id", () => {
+        isSent = true
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+
+    const user = await deleteFirstTask()
+    await user.click(screen.getByRole("button", { name: "Undo" }))
+
+    expect(screen.getAllByRole("checkbox")[0]).toHaveAccessibleName(name)
+    expect(screen.queryByText("Task deleted")).not.toBeInTheDocument()
+
+    await waitForToastToExpire()
+    expect(isSent).toBe(false)
+  })
+
+  it("puts the task back and shows an error when deleting fails", async () => {
     server.use(http.delete("*/tasks/:id", () => HttpResponse.json({ detail: "This fails" }, { status: 500 })))
 
-    renderPage()
+    await deleteFirstTask()
+    expect(screen.queryByRole("checkbox", { name })).not.toBeInTheDocument()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
-    await user.click(screen.getAllByRole("button", { name: "Delete task" })[0])
+    await waitForToastToExpire()
 
-    expect(await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name })).toBeInTheDocument()
+    expect(screen.getByText("Couldn't delete the task.")).toBeInTheDocument()
   })
 })
 

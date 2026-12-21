@@ -1,16 +1,19 @@
-import { useEffect, useState, type SubmitEvent, type ChangeEvent } from "react"
+import { useEffect, useMemo, useState, type SubmitEvent, type ChangeEvent } from "react"
 import axios from "axios"
 import { getTasks, updateTask, deleteTask, createTask } from "@/api/tasks"
 import type { Task } from "@/types/task"
 import { DEFAULT_PROJECT, getProjects, matchProject } from "@/utils/tasks"
+import { useToast } from "@/context/ToastContext"
 import { useFilters } from "./useFilters"
 import useProjectDraft from "./useProjectDraft"
 
 const useTasks = () => {
   const { project: filter } = useFilters()
   const defaultProject = filter ?? DEFAULT_PROJECT
+  const showToast = useToast()
 
   const [tasks, setTasks] = useState<Task[]>([])
+  const [deletedIds, setDeletedIds] = useState<number[]>([])
   const [title, setTitle] = useState("")
   const [newTaskDue, setNewTaskDue] = useState<string | null>(null)
   const [lastFilter, setLastFilter] = useState(filter)
@@ -25,6 +28,8 @@ const useTasks = () => {
     cancelNew: cancelNewProject,
     reset: resetNewTaskProject,
   } = useProjectDraft(defaultProject)
+
+  const activeTasks = useMemo(() => tasks.filter((task) => !deletedIds.includes(task.id)), [tasks, deletedIds])
 
   if (filter !== lastFilter) {
     setLastFilter(filter)
@@ -102,20 +107,32 @@ const useTasks = () => {
     if (task) changeTask(id, { done: !task.done })
   }
 
-  const onDelete = async (id: number) => {
-    const previous = tasks
+  const restoreTask = (id: number) => {
+    setDeletedIds((current) => current.filter((deletedId) => deletedId !== id))
+  }
 
-    setTasks((current) => current.filter((task) => task.id !== id))
-
+  const confirmDelete = async (id: number) => {
     try {
       await deleteTask(id)
+      setTasks((current) => current.filter((task) => task.id !== id))
     } catch {
-      setTasks(previous)
+      showToast({ id: "delete-failed", message: "Couldn't delete the task.", variant: "danger" })
     }
+    restoreTask(id)
+  }
+
+  const onDelete = (id: number) => {
+    setDeletedIds((current) => [...current, id])
+    showToast({
+      id: `delete-${id}`,
+      message: "Task deleted",
+      onUndo: () => restoreTask(id),
+      onExpire: () => confirmDelete(id),
+    })
   }
 
   return {
-    tasks,
+    tasks: activeTasks,
     error,
     isLoading,
     title,
