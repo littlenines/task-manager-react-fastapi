@@ -18,3 +18,5 @@ export class ApiError extends Error {
     this.fieldErrors = fieldErrors
   }
 }
+
+export const isNotFound = (error: unknown) => error instanceof ApiError && error.kind === "not-found"

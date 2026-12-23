@@ -25,3 +25,8 @@ export const matchProject = (projects: { name: string }[], typed: string) => {
 
   return existing ? existing.name : name
 }
+
+export const replaceById = (tasks: Task[], id: number, changes: Partial<Task>) =>
+  tasks.map((task) => (task.id === id ? { ...task, ...changes } : task))
+
+export const removeById = (tasks: Task[], id: number) => tasks.filter((task) => task.id !== id)

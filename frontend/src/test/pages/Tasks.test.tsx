@@ -10,7 +10,7 @@ describe("Tasks page", () => {
   it("shows the tasks from the API", async () => {
     renderPage()
 
-    expect(await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })).toBeInTheDocument()
   })
 
   it("shows the empty state", async () => {
@@ -35,7 +35,7 @@ describe("Tasks page", () => {
 
     renderPage()
 
-    const checkbox = await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    const checkbox = await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(checkbox)
 
     await expect.poll(() => checkbox).not.toBeChecked()
@@ -71,7 +71,7 @@ describe("Tasks page", () => {
 
     renderPage()
 
-    const checkbox = await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    const checkbox = await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
 
     expect(checkbox).not.toBeChecked()
 
@@ -94,7 +94,7 @@ describe("Tasks page", () => {
 
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const input = screen.getByRole("textbox", { name: "Task title" })
@@ -102,14 +102,14 @@ describe("Tasks page", () => {
     await user.type(input, "Hello world{Enter}")
 
     await expect.poll(() => body).toEqual({ title: "Hello world" })
-    expect(await screen.findByRole("checkbox", { name: "Hello world" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Hello world" })).toBeInTheDocument()
   })
 
   it("keeps the old title on Escape", async () => {
     const user = userEvent.setup()
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const input = screen.getByRole("textbox", { name: "Task title" })
@@ -117,7 +117,7 @@ describe("Tasks page", () => {
     await user.clear(input)
     await user.type(input, "New title{Escape}")
 
-    expect(screen.getByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
+    expect(screen.getByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })).toBeInTheDocument()
   })
 
   it("puts the old title back when saving fails", async () => {
@@ -125,14 +125,14 @@ describe("Tasks page", () => {
     server.use(http.patch("*/tasks/:id", () => HttpResponse.json({ detail: "Boom" }, { status: 500 })))
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const input = screen.getByRole("textbox", { name: "Task title" })
     await user.clear(input)
     await user.type(input, "Hello there{Enter}")
 
-    expect(await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })).toBeInTheDocument()
   })
 
   it("sends no request on empty title", async () => {
@@ -148,14 +148,14 @@ describe("Tasks page", () => {
 
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const input = screen.getByRole("textbox", { name: "Task title" })
     await user.clear(input)
     await user.type(input, "{Enter}")
 
-    expect(screen.getByRole("checkbox", { name: "Model a Task with Pydantic" })).toBeInTheDocument()
+    expect(screen.getByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })).toBeInTheDocument()
     expect(body).toBeUndefined()
   })
 
@@ -163,7 +163,7 @@ describe("Tasks page", () => {
     const user = userEvent.setup()
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const input = screen.getByRole("textbox", { name: "Task title" })
@@ -176,7 +176,7 @@ describe("Tasks page", () => {
 })
 
 describe("Deleting a task", () => {
-  const name = "Model a Task with Pydantic"
+  const name = "Mark as done: Model a Task with Pydantic"
 
   const deleteFirstTask = async () => {
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
@@ -264,27 +264,27 @@ describe("Choosing a project", () => {
     )
 
     renderPage()
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
 
     const addBar = getAddBar()
     await user.click(addBar.getByRole("combobox", { name: "Project" }))
     await user.click(addBar.getByRole("option", { name: /Work/ }))
-    await user.type(addBar.getByRole("textbox", { name: "Add task" }), "Send report{Enter}")
+    await user.type(addBar.getByRole("textbox", { name: "New task title" }), "Send report{Enter}")
 
-    expect(await screen.findByRole("checkbox", { name: "Send report" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Send report" })).toBeInTheDocument()
     expect(body).toEqual({ title: "Send report", project: "Work" })
   })
 
   it("adds a task to a new project and shows it in the sidebar", async () => {
     const user = userEvent.setup()
     renderPage()
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
 
     const addBar = getAddBar()
     await user.click(addBar.getByRole("combobox", { name: "Project" }))
     await user.click(addBar.getByRole("option", { name: /New project/ }))
     await user.type(addBar.getByRole("textbox", { name: "Project name" }), "Garden")
-    await user.type(addBar.getByRole("textbox", { name: "Add task" }), "Plant{Enter}")
+    await user.type(addBar.getByRole("textbox", { name: "New task title" }), "Plant{Enter}")
 
     expect(await screen.findByRole("link", { name: "Garden, 1 task" })).toBeInTheDocument()
     expect(addBar.getByRole("combobox", { name: "Project" })).toHaveTextContent("Garden")
@@ -293,13 +293,13 @@ describe("Choosing a project", () => {
   it("reuses a project when only the case differs", async () => {
     const user = userEvent.setup()
     renderPage()
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
 
     const addBar = getAddBar()
     await user.click(addBar.getByRole("combobox", { name: "Project" }))
     await user.click(addBar.getByRole("option", { name: /New project/ }))
     await user.type(addBar.getByRole("textbox", { name: "Project name" }), "work")
-    await user.type(addBar.getByRole("textbox", { name: "Add task" }), "Send report{Enter}")
+    await user.type(addBar.getByRole("textbox", { name: "New task title" }), "Send report{Enter}")
 
     expect(await screen.findByRole("link", { name: "Work, 1 task" })).toBeInTheDocument()
     expect(screen.queryByRole("link", { name: /^work/ })).not.toBeInTheDocument()
@@ -310,6 +310,7 @@ describe("Choosing a project", () => {
     renderPage()
 
     const addBar = getAddBar()
+    await user.type(addBar.getByRole("textbox", { name: "New task title" }), "Plant")
     await user.click(addBar.getByRole("combobox", { name: "Project" }))
     await user.click(addBar.getByRole("option", { name: /New project/ }))
 
@@ -374,7 +375,7 @@ describe("Choosing a project", () => {
     )
 
     renderPage()
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getAllByRole("button", { name: "Edit task" })[0])
 
     const editForm = within(screen.getByRole("textbox", { name: "Task title" }).closest("form")!)
@@ -391,10 +392,10 @@ describe("Choosing a project", () => {
     server.use(http.get("*/tasks", () => HttpResponse.json([{ ...sampleTasks[0], project: "Garden" }, sampleTasks[1]])))
 
     renderPage("/tasks?project=Garden")
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getByRole("button", { name: "Delete task" }))
 
-    expect(await screen.findByRole("checkbox", { name: "Read the FastAPI tutorial" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as not done: Read the FastAPI tutorial" })).toBeInTheDocument()
     expect(screen.queryByRole("link", { name: /Garden/ })).not.toBeInTheDocument()
   })
 
@@ -403,7 +404,7 @@ describe("Choosing a project", () => {
     server.use(http.get("*/tasks", () => HttpResponse.json([{ ...sampleTasks[0], project: "Work" }, sampleTasks[1]])))
 
     renderPage("/tasks?project=Work")
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
     await user.click(screen.getByRole("button", { name: "Delete task" }))
 
     expect(screen.getByText("Nothing here yet. Add a task.")).toBeInTheDocument()
@@ -416,7 +417,7 @@ describe("Choosing a project", () => {
     renderPage()
     await userEvent.click(await screen.findByRole("button", {name: "Retry"}))
 
-    expect(await screen.findByRole("checkbox", {name: "Model a Task with Pydantic"})).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", {name: "Mark as done: Model a Task with Pydantic"})).toBeInTheDocument()
     expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 })

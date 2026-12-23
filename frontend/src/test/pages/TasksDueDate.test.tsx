@@ -27,14 +27,14 @@ describe("Choosing a due date", () => {
     )
 
     renderPage()
-    await screen.findByRole("checkbox", { name: "Model a Task with Pydantic" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })
 
     const addBar = getAddBar()
     await user.click(addBar.getByRole("button", { name: "Add a due date" }))
     await user.click(addBar.getAllByRole("gridcell", { name: /15th/ })[0])
-    await user.type(addBar.getByRole("textbox", { name: "Add task" }), "Send report{Enter}")
+    await user.type(addBar.getByRole("textbox", { name: "New task title" }), "Send report{Enter}")
 
-    expect(await screen.findByRole("checkbox", { name: "Send report" })).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Send report" })).toBeInTheDocument()
     expect(body.due).toBe("2026-12-15")
     expect(addBar.getByRole("button", { name: "Add a due date" })).toBeInTheDocument()
   })
@@ -91,7 +91,7 @@ describe("Showing a due date", () => {
 
     expect(await screen.findByText("Overdue · 2 Dec")).toBeInTheDocument()
 
-    await user.click(screen.getByRole("checkbox", { name: "Send report" }))
+    await user.click(screen.getByRole("checkbox", { name: "Mark as done: Send report" }))
 
     expect(screen.getByText("2 Dec")).toBeInTheDocument()
     expect(screen.queryByText(/Overdue/)).not.toBeInTheDocument()
@@ -105,7 +105,7 @@ describe("Showing a due date", () => {
     expect(await screen.findByText("Today")).toBeInTheDocument()
 
     vi.setSystemTime(new Date(2026, 11, 11))
-    await user.type(getAddBar().getByRole("textbox", { name: "Add task" }), "a")
+    await user.type(getAddBar().getByRole("textbox", { name: "New task title" }), "a")
 
     expect(screen.getByText("Overdue · 10 Dec")).toBeInTheDocument()
   })
@@ -115,7 +115,7 @@ describe("Showing a due date", () => {
     showTask({ due })
     renderPage()
 
-    await screen.findByRole("checkbox", { name: "Send report" })
+    await screen.findByRole("checkbox", { name: "Mark as done: Send report" })
     expect(screen.queryByRole("time")).not.toBeInTheDocument()
     expect(screen.queryByText(/Invalid|Overdue/)).not.toBeInTheDocument()
 

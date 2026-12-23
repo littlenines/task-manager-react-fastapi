@@ -5,7 +5,7 @@ import DateField from "../ui/DateField"
 import ProjectField from "./ProjectField"
 import styles from "@/styles/components/AddBarDesktop.module.scss"
 
-type AddBarProps = {
+export type AddBarProps = {
   title: string
   onTitleChange: (event: ChangeEvent<HTMLInputElement>) => void
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
@@ -17,6 +17,8 @@ type AddBarProps = {
   cancelNewProject: () => void
   newTaskDue: string | null
   setNewTaskDue: (due: string | null) => void
+  isAdding: boolean
+  isAddDisabled: boolean
 }
 
 const AddBarDesktop = ({
@@ -31,9 +33,9 @@ const AddBarDesktop = ({
   cancelNewProject,
   newTaskDue,
   setNewTaskDue,
+  isAdding,
+  isAddDisabled,
 }: AddBarProps) => {
-  const isAddDisabled = !newTaskProject.trim()
-
   return (
     <form onSubmit={onSubmit} className={styles["add-bar-desktop"]}>
       <ProjectField
@@ -44,9 +46,9 @@ const AddBarDesktop = ({
         onNew={startNewProject}
         onCancel={cancelNewProject}
       />
-      <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
+      <TextField label="New task title" name="title" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
       <DateField value={newTaskDue} onChange={setNewTaskDue} />
-      <Button type="submit" disabled={isAddDisabled}>
+      <Button type="submit" disabled={isAddDisabled} isLoading={isAdding}>
         Add task
       </Button>
     </form>

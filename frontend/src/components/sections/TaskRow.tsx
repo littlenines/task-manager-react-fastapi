@@ -53,12 +53,14 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
   const editIcon = isEditing ? <CheckIcon /> : <PencilIcon />
   const handleEditClick = isEditing ? undefined : startEditing
 
+  const checkboxLabel = `Mark as ${done ? "not done" : "done"}: ${title}`
+
   const handleToggle = () => onToggle(id)
   const handleDelete = () => onDelete(id)
 
   return (
     <li>
-      <Checkbox checked={done} onChange={handleToggle} label={title} hideLabel={isEditing} className={styles["tasks-list-check"]} />
+      <Checkbox checked={done} onChange={handleToggle} label={title} aria-label={checkboxLabel} hideLabel={isEditing} className={styles["tasks-list-check"]} />
       {isEditing ? (
         <form id={formId} onSubmit={saveEdit} className={styles["tasks-list-edit-form"]}>
           <TextField label="Task title" hideLabel value={draft} onChange={handleRename} onKeyDown={handleRenameStop} autoFocus fullWidth />

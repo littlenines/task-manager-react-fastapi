@@ -7,29 +7,13 @@ import AddBarMobile from "@/components/sections/AddBarMobile"
 import TasksList from "@/components/sections/TasksList"
 import Messages from "@/components/ui/Messages"
 import useTasks from "@/hooks/useTasks"
+import useAddTask from "@/hooks/useAddTask"
 import { useFilters } from "@/hooks/useFilters"
 import useVisibleTasks from "@/hooks/useVisibleTasks"
 
 const Tasks = () => {
-  const {
-    tasks,
-    error,
-    isLoading,
-    title,
-    retry,
-    handleTask,
-    handleSubmit,
-    newTaskProject,
-    setNewTaskProject,
-    isNewProject,
-    startNewProject,
-    cancelNewProject,
-    newTaskDue,
-    setNewTaskDue,
-    toggleTask,
-    changeTask,
-    onDelete,
-  } = useTasks()
+  const { tasks, error, isLoading, retry, addTask, toggleTask, changeTask, onDelete } = useTasks()
+  const addTaskForm = useAddTask(tasks, addTask)
 
   const { project, segments, visibleTasks, projects, openCount } = useVisibleTasks(tasks)
   const { linkTo } = useFilters()
@@ -46,34 +30,10 @@ const Tasks = () => {
       <title>Tasks · Taskboard</title>
       {isProjectGone && <Navigate to={linkTo("project")} replace />}
       <TopSection segments={segments} openedCount={openCount} project={project} />
-      <AddBarDesktop
-        title={title}
-        onTitleChange={handleTask}
-        onSubmit={handleSubmit}
-        newTaskProject={newTaskProject}
-        projects={projects}
-        isNewProject={isNewProject}
-        setNewTaskProject={setNewTaskProject}
-        startNewProject={startNewProject}
-        cancelNewProject={cancelNewProject}
-        newTaskDue={newTaskDue}
-        setNewTaskDue={setNewTaskDue}
-      />
+      <AddBarDesktop {...addTaskForm} projects={projects} />
       {error && <Messages message={error} variant="danger" role="alert" actionLabel="Retry" onAction={retry} />}
       {showList && <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />}
-      <AddBarMobile
-        title={title}
-        onTitleChange={handleTask}
-        onSubmit={handleSubmit}
-        newTaskProject={newTaskProject}
-        projects={projects}
-        isNewProject={isNewProject}
-        setNewTaskProject={setNewTaskProject}
-        startNewProject={startNewProject}
-        cancelNewProject={cancelNewProject}
-        newTaskDue={newTaskDue}
-        setNewTaskDue={setNewTaskDue}
-      />
+      <AddBarMobile {...addTaskForm} projects={projects} />
     </AppShell>
   )
 }

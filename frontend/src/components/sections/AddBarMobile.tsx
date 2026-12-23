@@ -1,24 +1,10 @@
-import type { ChangeEvent, SubmitEvent } from "react"
 import TextField from "../ui/TextField"
 import IconButton from "../ui/IconButton"
 import { PlusIcon } from "../icons"
 import DateField from "../ui/DateField"
 import ProjectField from "./ProjectField"
+import type { AddBarProps } from "./AddBarDesktop"
 import styles from "@/styles/components/AddBarMobile.module.scss"
-
-type AddBarProps = {
-  title: string
-  onTitleChange: (event: ChangeEvent<HTMLInputElement>) => void
-  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
-  newTaskProject: string
-  projects: { name: string; count: number }[]
-  isNewProject: boolean
-  setNewTaskProject: (name: string) => void
-  startNewProject: () => void
-  cancelNewProject: () => void
-  newTaskDue: string | null
-  setNewTaskDue: (due: string | null) => void
-}
 
 const AddBarMobile = ({
   title,
@@ -32,9 +18,9 @@ const AddBarMobile = ({
   cancelNewProject,
   newTaskDue,
   setNewTaskDue,
+  isAdding,
+  isAddDisabled,
 }: AddBarProps) => {
-  const isAddDisabled = !newTaskProject.trim()
-
   return (
     <form onSubmit={onSubmit} className={styles["add-bar-mobile"]}>
       <div className={styles["add-bar-mobile-details"]}>
@@ -48,13 +34,14 @@ const AddBarMobile = ({
         />
         <DateField value={newTaskDue} onChange={setNewTaskDue} />
       </div>
-      <TextField label="Add task" hideLabel placeholder="What needs doing?" value={title} onChange={onTitleChange} fullWidth />
+      <TextField label="New task title" name="title" hideLabel placeholder="Add a task" value={title} onChange={onTitleChange} fullWidth />
       <IconButton
         label="Add task"
         variant="primary"
         icon={<PlusIcon size={22} strokeWidth={2.5} />}
         type="submit"
         disabled={isAddDisabled}
+        isLoading={isAdding}
         className={styles["add-bar-mobile-button"]}
       />
     </form>
