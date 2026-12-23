@@ -9,6 +9,7 @@ const Login = () => {
 
   return (
     <main className={styles["auth-page"]}>
+      <title>Sign in · Taskboard</title>
       <AuthHeader title="Welcome back." description="Sign in to see your tasks." />
       <AuthIntro
         title="Small app, whole stack."

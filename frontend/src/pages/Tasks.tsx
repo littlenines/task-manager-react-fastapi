@@ -43,6 +43,7 @@ const Tasks = () => {
       projects={projects}
       allCount={tasks.length}
     >
+      <title>Tasks · Taskboard</title>
       {isProjectGone && <Navigate to={linkTo("project")} replace />}
       <TopSection segments={segments} openedCount={openCount} project={project} />
       <AddBarDesktop

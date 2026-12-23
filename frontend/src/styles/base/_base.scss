@@ -32,7 +32,7 @@ a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 
-  &:hover {
+  &:where(:hover) {
     color: $color-accent-dark;
   }
 }

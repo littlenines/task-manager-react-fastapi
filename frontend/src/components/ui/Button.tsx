@@ -3,23 +3,33 @@ import Loader from "./Loader"
 import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Button.module.scss"
 
-type ButtonProps = ComponentProps<"button"> & {
-  isLoading?: boolean
+export type ButtonVariant = "primary" | "quiet" | "link" | "danger" | "inverse"
+
+export type ButtonStyleProps = {
+  variant?: ButtonVariant
   fullWidth?: boolean
-  variant?: "primary" | "quiet" | "link" | "danger" | "inverse"
+  className?: string
 }
+
+export const getButtonClasses = ({ variant = "primary", fullWidth = false, className }: ButtonStyleProps) =>
+  classNames(styles.button, styles[`variant-${variant}`], fullWidth && styles["full-width"], className)
+
+type ButtonProps = ComponentProps<"button"> &
+  ButtonStyleProps & {
+    isLoading?: boolean
+  }
 
 const Button = ({
   children,
-  variant = "primary",
+  variant,
   type = "button",
   isLoading = false,
-  fullWidth = false,
+  fullWidth,
   disabled = false,
   className,
   ...props
 }: ButtonProps) => {
-  const classes = classNames(styles.button, styles[`variant-${variant}`], fullWidth && styles["full-width"], className)
+  const classes = getButtonClasses({ variant, fullWidth, className })
 
   return (
     <button

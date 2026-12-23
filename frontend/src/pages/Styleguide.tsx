@@ -60,6 +60,7 @@ export default function Styleguide() {
 
   return (
     <main className="styleguide">
+      <title>Styleguide · Taskboard</title>
       <h1 className="styleguide__title">Styleguide</h1>
 
       <section className="styleguide__section">

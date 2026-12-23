@@ -12,6 +12,7 @@
   padding: 0 22px;
   min-height: 52px;
   min-width: 108px;
+  text-decoration: none;
 
   &:disabled:not([aria-busy="true"]) {
     opacity: 50%;

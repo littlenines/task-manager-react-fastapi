@@ -6,8 +6,10 @@ import styles from "@/styles/pages/Auth.module.scss"
 
 const Register = () => {
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => event.preventDefault()
+
   return (
     <main className={styles["auth-page"]}>
+      <title>Create account · Taskboard</title>
       <AuthHeader title="Create your account." description="Takes a minute." />
       <AuthIntro
         title="Create your account."

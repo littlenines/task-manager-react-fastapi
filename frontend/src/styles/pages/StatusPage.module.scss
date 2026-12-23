@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.status-page {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  min-height: 100dvh;
+}
+
+.status-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+
+  h1 {
+    font-size: $font-size-28;
+    font-weight: $font-weight-bold;
+  }
+
+  p {
+    font-size: $font-size-16;
+    color: $color-text-muted;
+  }
+}
+
+.status-page-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.status-page-message {
+  background-color: $color-code-background;
+  border-radius: $radius-10;
+  color: $color-code-text;
+  padding: 20px;
+}
