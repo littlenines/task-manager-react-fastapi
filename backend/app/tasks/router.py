@@ -1,9 +1,11 @@
-from fastapi import APIRouter, status
+from fastapi import APIRouter, Depends, status
+
+from app.auth.dependencies import get_current_user
 
 from .schemas import TaskCreate, TaskRead, TaskUpdate
 from .service import create_task, delete_task, list_tasks, update_task
 
-router = APIRouter(prefix="/tasks", tags=["tasks"])
+router = APIRouter(prefix="/tasks", tags=["tasks"], dependencies=[Depends(get_current_user)])
 
 
 @router.get("", response_model=list[TaskRead], status_code=status.HTTP_200_OK)

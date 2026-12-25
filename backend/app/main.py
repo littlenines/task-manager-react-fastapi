@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import get_settings
 from app.tasks.router import router as tasks_router
+from app.auth.router import router as auth_router
 
 app = FastAPI(title="Taskboard API")
 
@@ -15,6 +16,7 @@ app.add_middleware(
 )
 
 app.include_router(tasks_router)
+app.include_router(auth_router)
 
 
 @app.get("/health", status_code=status.HTTP_200_OK)

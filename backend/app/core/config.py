@@ -9,6 +9,9 @@ class Settings(BaseSettings):
 
     cors_origins: list[str]
 
+    jwt_secret_key: str
+    access_token_expire_minutes: int = 30
+
     @field_validator("cors_origins")
     @classmethod
     def clean_cors_origins(cls, origins: list[str]) -> list[str]:
