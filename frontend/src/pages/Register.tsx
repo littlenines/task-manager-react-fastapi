@@ -14,6 +14,7 @@ const Register = () => {
       <AuthIntro
         title="Create your account."
         description="Free, and it takes a minute."
+        codeSnippet="POST /auth/register returns 201, or 409 if the email exists"
       />
       <RegisterForm onSubmit={handleSubmit} />
     </main>

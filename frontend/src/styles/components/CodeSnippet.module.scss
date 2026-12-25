@@ -1,0 +1,18 @@
+@use "abstracts" as *;
+
+.code-snippet {
+  background-color: $color-code-background;
+  color: $color-code-text;
+  padding: 8px 12px;
+  border-radius: $radius-6;
+  font-size: $font-size-12;
+  font-weight: $font-weight-medium;
+  max-width: fit-content;
+  font-family: $font-family-mono;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  @include desktop {
+    font-size: $font-size-13;
+  }
+}

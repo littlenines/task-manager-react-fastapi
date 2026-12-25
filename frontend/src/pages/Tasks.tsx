@@ -6,6 +6,7 @@ import AddBarDesktop from "@/components/sections/AddBarDesktop"
 import AddBarMobile from "@/components/sections/AddBarMobile"
 import TasksList from "@/components/sections/TasksList"
 import Messages from "@/components/ui/Messages"
+import CodeSnippet from "@/components/ui/CodeSnippet"
 import useTasks from "@/hooks/useTasks"
 import useAddTask from "@/hooks/useAddTask"
 import { useFilters } from "@/hooks/useFilters"
@@ -16,10 +17,12 @@ const Tasks = () => {
   const addTaskForm = useAddTask(tasks, addTask)
 
   const { project, segments, visibleTasks, projects, openCount } = useVisibleTasks(tasks)
-  const { linkTo } = useFilters()
+  const { params, linkTo } = useFilters()
 
   const isProjectGone = !isLoading && !error && project && !projects.some(({ name }) => name === project)
   const showList = !error || tasks.length > 0
+
+  const snippet = `GET /tasks${params.size ? `?${params}` : ""}`
 
   return (
     <AppShell
@@ -31,6 +34,7 @@ const Tasks = () => {
       {isProjectGone && <Navigate to={linkTo("project")} replace />}
       <TopSection segments={segments} openedCount={openCount} project={project} />
       <AddBarDesktop {...addTaskForm} projects={projects} />
+      <CodeSnippet>{snippet}</CodeSnippet>
       {error && <Messages message={error} variant="danger" role="alert" actionLabel="Retry" onAction={retry} />}
       {showList && <TasksList tasks={visibleTasks} projects={projects} onToggle={toggleTask} onEdit={changeTask} onDelete={onDelete} />}
       <AddBarMobile {...addTaskForm} projects={projects} />

@@ -14,6 +14,7 @@ const Login = () => {
       <AuthIntro
         title="Small app, whole stack."
         description="A task manager built to practise FastAPI routes, validation, a database and JWT auth, with a React front end on top."
+        codeSnippet={"POST /auth/login returns { access_token }"}
       />
       <LoginForm onSubmit={handleSubmit} />
     </main>

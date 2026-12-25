@@ -3,6 +3,7 @@ import Logo from "@/components/ui/Logo"
 import PageHeading from "@/components/ui/PageHeading"
 import Button from "@/components/ui/Button"
 import ButtonLink from "@/components/ui/ButtonLink"
+import CodeSnippet from "@/components/ui/CodeSnippet"
 import styles from "@/styles/pages/StatusPage.module.scss"
 
 const getErrorDetails = (error: unknown) => {
@@ -35,11 +36,11 @@ const ErrorScreen = () => {
           </ButtonLink>
         </div>
         {isDev && (
-          <pre className={styles["status-page-message"]}>
+          <CodeSnippet>
             {message}
             {"\n"}
             {stack}
-          </pre>
+          </CodeSnippet>
         )}
       </section>
     </main>

@@ -21,6 +21,7 @@ export const useFilters = () => {
   }
 
   return {
+    params,
     project: params.get("project") ?? undefined,
     status,
     linkTo,
