@@ -1,0 +1,34 @@
+# Secrets and local environment
+**/.env
+**/.env.*
+
+# Python
+**/.venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.coverage
+**/htmlcov
+
+# Local databases
+**/*.db
+**/*.db-*
+
+# Tests
+tests
+
+# Logs
+**/logs
+**/*.log
+
+# Editors and OS
+**/.vscode
+**/.idea
+**/.DS_Store
+
+# Docs and Docker files
+**/*.md
+**/Dockerfile*
+**/.dockerignore
