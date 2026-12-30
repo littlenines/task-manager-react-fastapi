@@ -2,15 +2,15 @@ from typing import Annotated
 
 import jwt
 from fastapi import Depends, HTTPException, status
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import OAuth2PasswordBearer
 
 from app.core.config import get_settings
 
 from .router import fake_user_list
 
-bearer_scheme = HTTPBearer()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
-def get_current_user(credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer_scheme)]):
+def get_current_user(token: Annotated[str, Depends(oauth2_scheme)]):
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid or expired token",
@@ -18,7 +18,7 @@ def get_current_user(credentials: Annotated[HTTPAuthorizationCredentials, Depend
     )
 
     try:
-        payload = jwt.decode(credentials.credentials, get_settings().jwt_secret_key, algorithms=["HS256"])
+        payload = jwt.decode(token, get_settings().jwt_secret_key, algorithms=["HS256"])
     except jwt.InvalidTokenError:
         raise unauthorized
 

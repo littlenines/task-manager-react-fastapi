@@ -10,15 +10,16 @@ type BaseFormProps = {
   footerText?: string
   linkText?: string
   linkTo?: string
+  isSubmitting?: boolean
   children?: ReactNode
 }
 
-const BaseForm = ({ onSubmit, title, submitLabel, footerText, linkText, linkTo, children }: BaseFormProps) => {
+const BaseForm = ({ onSubmit, title, submitLabel, footerText, linkText, linkTo, isSubmitting = false, children }: BaseFormProps) => {
   return (
     <form onSubmit={onSubmit} className={styles["base-form"]}>
       {title && <h6>{title}</h6>}
       {children}
-      <Button fullWidth type="submit">
+      <Button fullWidth type="submit" isLoading={isSubmitting}>
         {submitLabel}
       </Button>
       {footerText && (

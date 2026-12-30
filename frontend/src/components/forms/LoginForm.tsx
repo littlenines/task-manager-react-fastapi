@@ -1,17 +1,12 @@
-import type { SubmitEvent } from "react"
+import useLogin from "@/hooks/useLogin"
 import BaseForm from "./BaseForm"
 import Messages from "../ui/Messages"
 import TextField from "../ui/TextField"
 import PasswordField from "../ui/PasswordField"
 
-type LoginFormProps = {
-  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
-}
+const LoginForm = () => {
+  const { login, isSubmitting, emailError, passwordError, formError, handleChange, onSubmit } = useLogin()
 
-// const error = "Wrong email or password."
-const error = ""
-
-const LoginForm = ({ onSubmit }: LoginFormProps) => {
   return (
     <BaseForm
       onSubmit={onSubmit}
@@ -20,10 +15,30 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       footerText="New here?"
       linkTo="/register"
       linkText="Create an account"
+      isSubmitting={isSubmitting}
     >
-      {!!error && <Messages message={error} variant="danger" role="alert" />}
-      <TextField label="Email" type="email" name="email" autoComplete="username" placeholder="you@example.com" />
-      <PasswordField label="Password" name="password" autoComplete="current-password" placeholder="At least 8 characters" />
+      {formError && <Messages message={formError} variant="danger" role="alert" />}
+      <TextField
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="username"
+        value={login.email}
+        onChange={handleChange}
+        error={emailError}
+        placeholder="you@example.com"
+        required
+      />
+      <PasswordField
+        label="Password"
+        name="password"
+        autoComplete="current-password"
+        value={login.password}
+        onChange={handleChange}
+        error={passwordError}
+        placeholder="At least 8 characters"
+        required
+      />
     </BaseForm>
   )
 }

@@ -1,6 +1,8 @@
 from itertools import count
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 
 from .schemas import UserLogin, UserLoginResponse, UserRegister, UserRegisterResponse
 from .security import create_access_token, hash_password, verify_password
@@ -41,9 +43,9 @@ def user_register(data: UserRegister):
     return user
 
 @router.post("/login", response_model=UserLoginResponse, status_code=status.HTTP_200_OK)
-def user_login(data: UserLogin):
-    email = data.email.lower()
-    password = data.password.get_secret_value()
+def user_login(data: Annotated[OAuth2PasswordRequestForm, Depends()]):
+    email = data.username.strip().lower()
+    password = data.password.strip()
 
     user = next((user for user in fake_user_list if user["email"] == email), None)
 

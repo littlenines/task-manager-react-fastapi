@@ -1,13 +1,12 @@
-import type { SubmitEvent } from "react"
 import BaseForm from "./BaseForm"
 import TextField from "../ui/TextField"
 import PasswordField from "../ui/PasswordField"
+import Messages from "../ui/Messages"
+import useRegister from "@/hooks/useRegister"
 
-type LoginFormProps = {
-  onSubmit: (event: SubmitEvent<HTMLFormElement>) => void
-}
+const RegisterForm = () => {
+  const { register, isSubmitting, fieldErrors, formError, handleChange, onSubmit } = useRegister()
 
-const RegisterForm = ({ onSubmit }: LoginFormProps) => {
   return (
     <BaseForm
       onSubmit={onSubmit}
@@ -16,11 +15,49 @@ const RegisterForm = ({ onSubmit }: LoginFormProps) => {
       footerText="Already registered?"
       linkTo="/"
       linkText="Sign in"
+      isSubmitting={isSubmitting}
     >
-      <TextField label="Name" name="name" autoComplete="name" placeholder="Ada Lovelace" />
-      <TextField label="Email" type="email" name="email" autoComplete="username" placeholder="you@example.com" />
-      <PasswordField label="Password" name="password" autoComplete="new-password" placeholder="At least 8 characters" />
-      <PasswordField label="Confirm password" name="confirmPassword" autoComplete="new-password" />
+      {formError && <Messages message={formError} variant="danger" role="alert" />}
+      <TextField
+        label="Name"
+        name="name"
+        autoComplete="name"
+        value={register.name}
+        onChange={handleChange}
+        placeholder="Ada Lovelace"
+        error={fieldErrors.name}
+        required
+      />
+      <TextField
+        label="Email"
+        type="email"
+        name="email"
+        autoComplete="username"
+        value={register.email}
+        onChange={handleChange}
+        placeholder="you@example.com"
+        error={fieldErrors.email}
+        required
+      />
+      <PasswordField
+        label="Password"
+        name="password"
+        autoComplete="new-password"
+        value={register.password}
+        onChange={handleChange}
+        placeholder="At least 8 characters"
+        error={fieldErrors.password}
+        required
+      />
+      <PasswordField
+        label="Confirm password"
+        name="confirm_password"
+        value={register.confirm_password}
+        onChange={handleChange}
+        autoComplete="new-password"
+        error={fieldErrors.confirm_password}
+        required
+      />
     </BaseForm>
   )
 }
