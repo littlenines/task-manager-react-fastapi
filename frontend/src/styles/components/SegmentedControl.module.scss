@@ -35,11 +35,7 @@
     color: $color-text;
     background-color: $color-surface;
 
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      background-color: Highlight;
-      color: HighlightText;
-    }
+    @include selected-forced-colors;
   }
 
   @media (hover: hover) {

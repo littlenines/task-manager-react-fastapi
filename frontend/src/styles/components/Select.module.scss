@@ -45,7 +45,7 @@
   position: fixed;
   inset: 0;
   z-index: 10;
-  background-color: rgb(23 32 28 / 60%);
+  background-color: rgba($color-text, 0.6);
 
   @include tablet {
     background-color: transparent;
@@ -125,7 +125,7 @@
 
 .select-trigger:focus-visible + .select-popup .select-option--active {
   outline: $focus-ring;
-  outline: -2px;
+  outline-offset: -2px;
 }
 
 .select-option:not([aria-selected="true"]) .select-check {

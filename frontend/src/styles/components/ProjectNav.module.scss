@@ -43,11 +43,7 @@
     color: $color-accent-dark;
     background-color: $color-accent-light;
 
-    @media (forced-colors: active) {
-      forced-color-adjust: none;
-      color: HighlightText;
-      background-color: Highlight;
-    }
+    @include selected-forced-colors;
   }
 }
 

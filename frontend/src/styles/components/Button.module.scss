@@ -19,11 +19,6 @@
     cursor: not-allowed;
   }
 
-  &:focus-visible {
-    outline: $focus-ring;
-    outline-offset: $focus-ring-offset;
-  }
-
   @include tablet {
     border-radius: $radius-10;
     min-height: 48px;

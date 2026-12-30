@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react"
 import Loader from "./Loader"
 import { classNames } from "@/utils/classNames"
-import styles from "@/styles/components/Icon-button.module.scss"
+import styles from "@/styles/components/IconButton.module.scss"
 
 type IconButtonProps = Omit<ComponentProps<"button">, "children" | "aria-label"> & {
   label: string

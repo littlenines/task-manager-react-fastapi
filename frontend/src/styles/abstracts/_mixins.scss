@@ -29,3 +29,12 @@
     @content;
   }
 }
+
+@mixin selected-forced-colors {
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    @content;
+  }
+}
