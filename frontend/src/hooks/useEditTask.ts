@@ -2,13 +2,14 @@ import { useState, useRef, type SubmitEvent, type ChangeEvent, type KeyboardEven
 import type { Task } from "@/types/task"
 import { matchProject } from "@/utils/tasks"
 import useProjectDraft from "./useProjectDraft"
+import type { Project } from "@/types/project"
 
 type EditTaskProps = {
   id: number
   title: string
   project: string
   due: string | null
-  projects: { name: string; count: number }[]
+  projects: Project[]
   onEdit: (id: number, changes: Partial<Task>) => void
 }
 

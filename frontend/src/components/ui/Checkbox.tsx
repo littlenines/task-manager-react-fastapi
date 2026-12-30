@@ -9,7 +9,7 @@ type CheckboxProps = Omit<ComponentProps<"input">, "type"> & {
 }
 
 const ICON_SIZE = 14
-const ICON_STROKE_WIDTH = 3.5;
+const ICON_STROKE_WIDTH = 3.5
 
 const Checkbox = ({ label, hideLabel = false, className, ...props }: CheckboxProps) => {
   const classes = classNames(styles.checkbox, className)

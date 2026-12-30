@@ -1,10 +1,11 @@
+import type { Project } from "@/types/project"
 import type { Task } from "@/types/task"
 import TaskRow from "./TaskRow"
 import styles from "@/styles/components/TasksList.module.scss"
 
 type TasksListProps = {
   tasks: Task[]
-  projects: { name: string; count: number }[]
+  projects: Project[]
   onToggle: (id: number) => void
   onEdit: (id: number, changes: Partial<Task>) => void
   onDelete: (id: number) => void

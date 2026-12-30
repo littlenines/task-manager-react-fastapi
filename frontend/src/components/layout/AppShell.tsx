@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
-import SkipLink from "./ui/SkipLink"
-import Sidebar from "./layout/Sidebar"
-import type { Project } from "./layout/ProjectNav"
+import SkipLink from "../ui/SkipLink"
+import Sidebar from "./Sidebar"
+import type { Project } from "@/types/project"
 import styles from "@/styles/components/Layout.module.scss"
 
 type AppShellProps = {

@@ -15,7 +15,7 @@ const styleguideRoute: RouteObject = {
 export const router = createBrowserRouter([
   {
     element: <App />,
-    errorElement: <ErrorScreen/>,
+    errorElement: <ErrorScreen />,
     children: [
       { path: "/", element: <Login /> },
       { path: "/register", element: <Register />, caseSensitive: true },

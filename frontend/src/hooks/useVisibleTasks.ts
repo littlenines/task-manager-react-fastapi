@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 import type { Task } from "@/types/task"
-import { useFilters } from "./useFilters"
+import useFilters from "./useFilters"
 import { filterByProject, filterByStatus, getProjects, countOpen } from "@/utils/tasks"
 
 const useVisibleTasks = (tasks: Task[]) => {

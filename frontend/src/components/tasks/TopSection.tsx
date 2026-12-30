@@ -13,7 +13,9 @@ const TopSection = ({ segments, openedCount, project }: TopSectionProps) => {
     <section className={[styles["header-row"], styles["header-row--tablet"]].join(" ")}>
       <div>
         <PageHeading className={styles["header-title"]}>Tasks</PageHeading>
-        <p className={styles["header-info"]}>{openedCount || 0} open in {project ? project : "all projects"}</p>
+        <p className={styles["header-info"]}>
+          {openedCount || 0} open in {project ? project : "all projects"}
+        </p>
       </div>
       <SegmentedControl label="Filter by status" segments={segments} />
     </section>

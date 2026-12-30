@@ -17,7 +17,7 @@ type BaseFormProps = {
 const BaseForm = ({ onSubmit, title, submitLabel, footerText, linkText, linkTo, isSubmitting = false, children }: BaseFormProps) => {
   return (
     <form onSubmit={onSubmit} className={styles["base-form"]}>
-      {title && <h6>{title}</h6>}
+      {title && <h2>{title}</h2>}
       {children}
       <Button fullWidth type="submit" isLoading={isSubmitting}>
         {submitLabel}

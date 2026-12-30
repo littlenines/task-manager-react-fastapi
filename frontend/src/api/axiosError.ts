@@ -5,12 +5,7 @@ export class ApiError extends Error {
   status?: number
   fieldErrors: Record<string, string>
 
-  constructor(
-    kind: ApiErrorKind,
-    message: string,
-    status?: number,
-    fieldErrors: Record<string, string> = {},
-  ) {
+  constructor(kind: ApiErrorKind, message: string, status?: number, fieldErrors: Record<string, string> = {}) {
     super(message)
     this.name = "ApiError"
     this.kind = kind

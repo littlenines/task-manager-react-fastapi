@@ -1,7 +1,8 @@
 import Logo from "../ui/Logo"
 import Button from "../ui/Button"
-import ProjectNav, { type Project } from "./ProjectNav"
+import ProjectNav from "./ProjectNav"
 import styles from "@/styles/components/Sidebar.module.scss"
+import type { Project } from "@/types/project"
 
 type SidebarProps = {
   projects: Project[]

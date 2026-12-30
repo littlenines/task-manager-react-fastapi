@@ -5,7 +5,7 @@ import TextField from "../ui/TextField"
 import PasswordField from "../ui/PasswordField"
 
 const LoginForm = () => {
-  const { login, isSubmitting, emailError, passwordError, formError, handleChange, onSubmit } = useLogin()
+  const { login, isSubmitting, formError, handleChange, onSubmit } = useLogin()
 
   return (
     <BaseForm
@@ -25,7 +25,6 @@ const LoginForm = () => {
         autoComplete="username"
         value={login.email}
         onChange={handleChange}
-        error={emailError}
         placeholder="you@example.com"
         required
       />
@@ -35,7 +34,6 @@ const LoginForm = () => {
         autoComplete="current-password"
         value={login.password}
         onChange={handleChange}
-        error={passwordError}
         placeholder="At least 8 characters"
         required
       />

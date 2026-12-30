@@ -412,12 +412,12 @@ describe("Choosing a project", () => {
   })
 
   it("loads the tasks after Retry", async () => {
-    server.use(http.get("*/tasks", () => HttpResponse.error(), {once: true}))
+    server.use(http.get("*/tasks", () => HttpResponse.error(), { once: true }))
 
     renderPage()
-    await userEvent.click(await screen.findByRole("button", {name: "Retry"}))
+    await userEvent.click(await screen.findByRole("button", { name: "Retry" }))
 
-    expect(await screen.findByRole("checkbox", {name: "Mark as done: Model a Task with Pydantic"})).toBeInTheDocument()
+    expect(await screen.findByRole("checkbox", { name: "Mark as done: Model a Task with Pydantic" })).toBeInTheDocument()
     expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 })

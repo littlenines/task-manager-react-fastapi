@@ -4,10 +4,10 @@ import type { ToastItem } from "@/context/ToastContext"
 
 type ToastProps = { toast: ToastItem; onClose: (id: string) => void }
 
-  const TOAST_TIME = 1500
+const TOAST_TIME = 1500
 
 const Toast = ({ toast, onClose }: ToastProps) => {
-    const [isPaused, setIsPaused] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
 
   const { id, message, variant, onUndo } = toast
   const actionLabel = onUndo && "Undo"

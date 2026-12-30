@@ -3,7 +3,7 @@ import IconButton from "../ui/IconButton"
 import { PlusIcon } from "../icons"
 import DateField from "../ui/DateField"
 import ProjectField from "./ProjectField"
-import type { AddBarProps } from "./AddBarDesktop"
+import type { AddBarProps } from "@/types/addBar"
 import styles from "@/styles/components/AddBarMobile.module.scss"
 
 const AddBarMobile = ({

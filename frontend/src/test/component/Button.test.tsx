@@ -36,7 +36,11 @@ describe("Button", () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
 
-    render(<Button disabled onClick={onClick}>Save</Button>)
+    render(
+      <Button disabled onClick={onClick}>
+        Save
+      </Button>,
+    )
 
     await user.click(screen.getByRole("button", { name: "Save" }))
 
@@ -55,7 +59,11 @@ describe("Button", () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
 
-    render(<Button onClick={onClick} isLoading>Save</Button>)
+    render(
+      <Button onClick={onClick} isLoading>
+        Save
+      </Button>,
+    )
 
     const button = screen.getByRole("button", { name: "Save" })
 
@@ -74,7 +82,11 @@ describe("Button", () => {
 
     await user.click(button)
 
-    rerender(<Button isLoading onClick={onClick}>Save</Button>)
+    rerender(
+      <Button isLoading onClick={onClick}>
+        Save
+      </Button>,
+    )
 
     await user.click(button)
 

@@ -11,10 +11,7 @@ export const handlers = [
 
   http.post("*/tasks", async ({ request }) => {
     const body = (await request.json()) as { title: string; project: string; due?: string | null }
-    return HttpResponse.json(
-      { id: 3, title: body.title, project: body.project, due: body.due ?? null, done: false },
-      { status: 201 },
-    )
+    return HttpResponse.json({ id: 3, title: body.title, project: body.project, due: body.due ?? null, done: false }, { status: 201 })
   }),
 
   http.patch("*/tasks/:id", async ({ params, request }) => {

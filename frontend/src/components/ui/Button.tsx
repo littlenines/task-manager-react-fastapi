@@ -32,13 +32,7 @@ const Button = ({
   const classes = getButtonClasses({ variant, fullWidth, className })
 
   return (
-    <button
-      type={type}
-      disabled={disabled || isLoading}
-      className={classes}
-      aria-busy={isLoading || undefined}
-      {...props}
-    >
+    <button type={type} disabled={disabled || isLoading} className={classes} aria-busy={isLoading || undefined} {...props}>
       <span className={isLoading ? styles.hidden : undefined}>{children}</span>
       {isLoading && <Loader className={styles.spinner} />}
     </button>

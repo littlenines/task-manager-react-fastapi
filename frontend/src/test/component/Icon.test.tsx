@@ -20,6 +20,6 @@ describe("Icon", () => {
         <Icon aria-labelledby="icon-label" />
       </>,
     )
-    expect(screen.getByRole("img", {name: "Due date"})).toBeInTheDocument()
+    expect(screen.getByRole("img", { name: "Due date" })).toBeInTheDocument()
   })
 })

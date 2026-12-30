@@ -1,3 +1,4 @@
+import type { Project } from "@/types/project"
 import type { ChangeEvent, KeyboardEvent } from "react"
 import TextField from "../ui/TextField"
 import Select from "../ui/Select"
@@ -10,7 +11,7 @@ const SHOW_COUNTER_FROM = 40
 
 type ProjectFieldProps = {
   value: string
-  projects: { name: string; count: number }[]
+  projects: Project[]
   isNew: boolean
   onChange: (name: string) => void
   onNew: () => void

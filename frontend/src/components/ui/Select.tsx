@@ -2,14 +2,13 @@ import { useId, useState, useRef, type KeyboardEvent, type MouseEvent, type Comp
 import { CheckIcon, ChevronDownIcon, PlusIcon } from "../icons"
 import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/Select.module.scss"
+import type { Project } from "@/types/project"
 
 type OmittedButtonProps = "value" | "onChange" | "onClick" | "onKeyDown" | "onBlur" | "className" | "type" | "role" | "children"
 
-type Options = { name: string; count: number }
-
 type SelectProps = Omit<ComponentProps<"button">, OmittedButtonProps> & {
   label: string
-  options: Options[]
+  options: Project[]
   value: string
   variant?: "pill"
   onChange: (name: string) => void

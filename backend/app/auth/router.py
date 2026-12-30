@@ -4,7 +4,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
 
-from .schemas import UserLogin, UserLoginResponse, UserRegister, UserRegisterResponse
+from .schemas import UserLoginResponse, UserRegister, UserRegisterResponse
 from .security import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])

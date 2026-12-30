@@ -1,10 +1,10 @@
 import { useState, type ChangeEvent, type SubmitEvent } from "react"
 import { createTask } from "@/api/tasks"
 import type { Task } from "@/types/task"
-import type { AddBarProps } from "@/components/sections/AddBarDesktop"
+import type { AddBarProps } from "@/types/addBar"
 import { DEFAULT_PROJECT, getProjects, matchProject } from "@/utils/tasks"
 import { useToast } from "@/context/ToastContext"
-import { useFilters } from "./useFilters"
+import useFilters from "./useFilters"
 import useProjectDraft from "./useProjectDraft"
 
 type AddTaskForm = Omit<AddBarProps, "projects">

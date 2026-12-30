@@ -4,11 +4,11 @@ export type Status = "open" | "done"
 
 type FilterKey = "project" | "status"
 
-export const useFilters = () => {
+const useFilters = () => {
   const [params] = useSearchParams()
 
   const raw = params.get("status")
-  
+
   const status: Status | undefined = raw === "open" || raw === "done" ? raw : undefined
 
   const linkTo = (key: FilterKey, value?: string) => {
@@ -27,3 +27,5 @@ export const useFilters = () => {
     linkTo,
   }
 }
+
+export default useFilters

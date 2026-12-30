@@ -6,7 +6,7 @@
   flex-direction: column;
   gap: 20px;
 
-  > h6 {
+  > h2 {
     display: none;
     font-size: $font-size-22;
     font-weight: $font-weight-bold;
@@ -37,7 +37,7 @@
     border-radius: $radius-16;
     background-color: $color-surface;
 
-    > h6 {
+    > h2 {
       display: block;
     }
 
@@ -63,7 +63,7 @@
   @include qhd {
     max-width: 480px;
 
-    > h6 {
+    > h2 {
       font-size: $font-size-24;
     }
   }

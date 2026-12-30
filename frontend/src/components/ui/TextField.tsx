@@ -50,7 +50,9 @@ const TextField = ({ label, hideLabel = false, hint, error, fullWidth = false, a
         {action && <div className={styles["text-field-action"]}>{action}</div>}
       </div>
       {error ? (
-        <FieldMessage id={errorId} tone="error">{error}</FieldMessage>
+        <FieldMessage id={errorId} tone="error">
+          {error}
+        </FieldMessage>
       ) : (
         hint && <FieldMessage id={hintId}>{hint}</FieldMessage>
       )}

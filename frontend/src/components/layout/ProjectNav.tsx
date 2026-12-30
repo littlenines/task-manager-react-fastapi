@@ -1,10 +1,9 @@
 import { useId } from "react"
 import { Link } from "react-router"
-import { useFilters } from "@/hooks/useFilters"
+import useFilters from "@/hooks/useFilters"
 import { classNames } from "@/utils/classNames"
 import styles from "@/styles/components/ProjectNav.module.scss"
-
-export type Project = { name: string; count: number }
+import type { Project } from "@/types/project"
 
 type ProjectNavProps = {
   projects: Project[]

@@ -1,3 +1,4 @@
+import type { Project } from "@/types/project"
 import Checkbox from "../ui/Checkbox"
 import TextField from "../ui/TextField"
 import Pill from "../ui/Pill"
@@ -18,7 +19,7 @@ type TaskRowProps = {
   onEdit: (id: number, changes: Partial<Task>) => void
   title: string
   project: string
-  projects: { name: string; count: number }[]
+  projects: Project[]
   due: string | null
   onDelete: (id: number) => void
 }
@@ -60,7 +61,14 @@ const TaskRow = ({ id, done, onToggle, onEdit, title, project, projects, due, on
 
   return (
     <li>
-      <Checkbox checked={done} onChange={handleToggle} label={title} aria-label={checkboxLabel} hideLabel={isEditing} className={styles["tasks-list-check"]} />
+      <Checkbox
+        checked={done}
+        onChange={handleToggle}
+        label={title}
+        aria-label={checkboxLabel}
+        hideLabel={isEditing}
+        className={styles["tasks-list-check"]}
+      />
       {isEditing ? (
         <form id={formId} onSubmit={saveEdit} className={styles["tasks-list-edit-form"]}>
           <TextField label="Task title" hideLabel value={draft} onChange={handleRename} onKeyDown={handleRenameStop} autoFocus fullWidth />

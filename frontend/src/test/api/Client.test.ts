@@ -30,8 +30,10 @@ describe("api client", () => {
 
   it("doe snot crash on a non JSON 502", async () => {
     server.use(
-      http.get("*/tasks", () => 
-        new HttpResponse("<html><body>Bad Gateway</body></html>", {
+      http.get(
+        "*/tasks",
+        () =>
+          new HttpResponse("<html><body>Bad Gateway</body></html>", {
             status: 502,
             headers: { "Content-Type": "text/html" },
           }),
@@ -50,7 +52,7 @@ describe("api client", () => {
 
   it("lets an aborted request through as a cancel", async () => {
     const controller = new AbortController()
-    
+
     controller.abort()
 
     const error = await getTasks(controller.signal).catch((error) => error)
