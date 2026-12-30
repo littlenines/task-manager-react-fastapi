@@ -7,7 +7,7 @@
   right: 0;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 10px;
+  gap: $space-10;
   padding: 13px 20px calc(#{$add-bar-padding} + env(safe-area-inset-bottom));
   border-top: 1px solid $color-border;
   background-color: $color-surface;
@@ -25,7 +25,7 @@
 .add-bar-mobile-details {
   grid-column: 1 / -1;
   display: flex;
-  gap: 10px;
+  gap: $space-10;
 
   > :first-child {
     flex: 1;

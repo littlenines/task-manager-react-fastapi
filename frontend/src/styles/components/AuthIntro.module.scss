@@ -3,7 +3,7 @@
 .auth-intro {
   display: none;
   flex-direction: column;
-  gap: 20px;
+  gap: $space-20;
   max-width: $intro-width;
 
   h1 {

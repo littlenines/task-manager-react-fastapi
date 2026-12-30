@@ -35,7 +35,7 @@
   }
 
   @media (hover: hover) {
-    &:hover:not(:focus):not(:disabled):not([aria-invalid="true"]) {
+    &:hover:not(:focus, :disabled, [aria-invalid="true"]) {
       border-color: $color-text-muted;
     }
   }

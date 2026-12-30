@@ -3,7 +3,7 @@
 .auth-header {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: $space-28;
 
   h1 {
     margin-bottom: 8px;

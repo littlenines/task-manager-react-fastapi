@@ -3,7 +3,7 @@
 .auth-page {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: $space-28;
   min-width: 0;
   min-height: 100dvh;
   padding: 48px 24px 32px;
@@ -12,7 +12,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    gap: 64px;
+    gap: $space-64;
     max-width: 1024px;
     margin: 0 auto;
     padding: 48px 40px;
