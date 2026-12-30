@@ -4,6 +4,7 @@ import { registerUser, type RegisterProps } from "@/api/auth"
 import { ApiError } from "@/api/axiosError"
 
 const PASSWORD_REGEX = /^.{8,128}$/su
+const FIELD_BY_STATUS: Record<number, string> = { 400: "confirm_password", 409: "email" }
 
 const useRegister = () => {
   const navigate = useNavigate()
@@ -40,24 +41,14 @@ const useRegister = () => {
       await registerUser(register)
       navigate("/")
     } catch (error) {
-      if (error instanceof ApiError && error.status === 409) {
-        setFieldErrors({ email: error.message })
-        return
-      }
+      if (!(error instanceof ApiError)) return
+      
+      const field = FIELD_BY_STATUS[error.status ?? 0]
 
-      if (error instanceof ApiError && error.status === 400) {
-        setFieldErrors({ confirm_password: error.message })
-        return
-      }
+      if (field) setFieldErrors({ [field]: error.message })
+      else if (error.kind === "validation") setFieldErrors(error.fieldErrors)
+      else setFormError(error.message)
 
-      if (error instanceof ApiError && error.kind === "validation") {
-        setFieldErrors(error.fieldErrors)
-        return
-      }
-
-      if (error instanceof Error) {
-        setFormError(error.message)
-      }
     } finally {
       setIsSubmitting(false)
     }
