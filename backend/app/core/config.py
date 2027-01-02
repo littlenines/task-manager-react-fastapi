@@ -11,6 +11,8 @@ class Settings(BaseSettings):
 
     jwt_secret_key: str
     access_token_expire_minutes: int = 30
+    
+    database_url: str
 
     @field_validator("cors_origins")
     @classmethod

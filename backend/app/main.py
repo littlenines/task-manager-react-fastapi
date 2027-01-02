@@ -1,11 +1,20 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, status
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.config import get_settings
-from app.tasks.router import router as tasks_router
 from app.auth.router import router as auth_router
+from app.core.config import get_settings
+from app.core.db import create_db_and_tables
+from app.tasks.router import router as tasks_router
 
-app = FastAPI(title="Taskboard API")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    create_db_and_tables()
+    yield
+
+app = FastAPI(title="Taskboard API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
